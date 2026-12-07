@@ -1,0 +1,2 @@
+﻿namespace = vfe_children_activities
+

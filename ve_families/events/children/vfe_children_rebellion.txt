@@ -1,0 +1,6 @@
+namespace = vfe_childhood_rebellion
+
+
+vfe_childhood_rebellion.1 = {
+	
+}

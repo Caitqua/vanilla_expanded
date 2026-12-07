@@ -7,21 +7,8 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 	- Event writing should make the NPCs in the character's life more interesting and relevant-feeling to they're goings-on.
 		- To this end, we should strive t o minimize events that create characters out of thin air, and instead work with the characters that already exist in the background of the player's story.
 
-# Vanilla Battles Expanded
-	- Battle Events
-	- Battle injuries
 
-
-# Vanilla Courts Expanded
-	# Court  Positions
-		- Throne room duels:
-			- A character with a significantly negative opinion of you challenges you to a duel while you are holding court.
-			- Two rival vassals come to you to arbitrate a duel to the death between them.
-			- A character who has commit a crime (ergo, someone who is either a Prisoner or who you are able to imprison) comes to you and demands a trial by combat for their freedom.
-	# Council-Related Positions
-		- Hanging a random gallowsbait character (if any non-player ones exist in the local area, then invent one)
-
-# Vanilla Criminality Expanded
+# Vanilla Rivals & Scoundrels Expanded
 	- I think that one of the problems with the Gallowsbait trait is that it's really easy to just get chain-exiled and nobody wants you in their demesne, even if they're hiring you for a contract.
 		- You could possibly mitigate this by being able to exchange a hook on a ruler to get out of an exile. So, you could complete contracts to acquire hooks and use those to continue completing contracts without getting them cancelled by the exile.
 		- Other possible way to mitigate it is via an infamy system, wherein you can "lay low" to get rid of some infamy. I think that there should be a point where it's hard to live in your country, but I also think that the less distance you have to anyone politically connected to your exiler, the lower your infamy.
@@ -31,21 +18,11 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 	- Public Execution event if an exiled gallowsbait character is executed by a captor
 	# Partner in Crime Friend Type
 
-# Vanilla Women Expanded
-	- There isn't a huge difference between playing as men and playing as women, most especially when it comes to the event descriptions. Women had a unique role in medieval Europe, and it would be nice for CK3 to reflect that.
-	- Interactions with children
-	- Interactions with vassals
-	- Interactions
-
-# Vanilla Travelling Expanded
-	- Travelling should be impactful on the other people in your entourage, and you should be able to pick who goes with you.
-	- Larger variety of travel events that can be picked from.
-
-
 	### Vanilla Majesty Expanded
 		- Events related to vassals acknowledging your crown.
 
 ### Vanilla Friends & Family Expanded
+	- In general, I feel like each category should allow for some sort of interaction with each of the different government types.
 	## Children
 		# Small Children
 			- Wards and Wardens came out, but it's been a little while since it came out, and there's a bit of a dearth of events related to being a child, in comparison to the other events, now.
@@ -66,10 +43,13 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 		# Promises
 			- You can make a promise to your child that you may or may not be able to keep.
 	## Siblings
-
+			- Sibling rivalries
+			- 
 	## Extended Family
+		- Perhaps there could be events that allow you to get claims on distant dynasty members' titles (or vice versa).
 	## Friendships
 		# Best Friendships
+			- Try to add events and event chains to the same pool regarding random events.
 		# Battle Brothers
 			- Battle Brother events and friendship type.
 		# Drinking Buddy
@@ -81,14 +61,59 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 		- Pets participating in battle
 		- 
 
-# Vanilla Martial Expanded
-	### Vanilla Marshals Expanded
+### Vanilla Courts & Courtiers Expanded
+	## Court  Positions
+		- Throne room duels:
+			- A character with a significantly negative opinion of you challenges you to a duel while you are holding court.
+			- Two rival vassals come to you to arbitrate a duel to the death between them.
+			- A character who has commit a crime (ergo, someone who is either a Prisoner or who you are able to imprison) comes to you and demands a trial by combat for their freedom.
+	## Council-Related Positions
+		- Hanging a random gallowsbait character (if any non-player ones exist in the local area, then invent one)
+	## Women Expanded
+		- There isn't a huge difference between playing as men and playing as women, most especially when it comes to the event descriptions. Women had a unique role in medieval Europe, and it would be nice for CK3 to reflect that.
+		- Interactions with children
+		- Interactions with vassals
+		- Interactions
+	## Gossip
 
-	### Vanilla Strategists Expanded
+	## Societies
 
-	### Vanilla Overlords & Authority Expanded
+	## Hostages
 
-	### Vanilla Knights & Gallantry Expanded
+	## Knights
+
+	## Peasants
+
+
+### Vanilla Feudalism Expanded
+	## Regencies
+
+	## Noble Houses
+
+	## Factions
+
+	## Succession
+
+	## Diplomacy
+
+	## Alliances
+
+	## Treaties
+
+
+### Vanilla War Expanded
+	## Vanilla Marshals Expanded
+
+	## Vanilla Strategists Expanded
+
+	## Vanilla Overlords & Authority Expanded
+
+	## Vanilla Knights & Gallantry Expanded
+	
+	## Vanilla Battles Expanded
+		- Battle Events
+		- Battle injuries
+
 
 # Vanilla Stewardship Expanded
 	### Vanilla Wealth & Avarice Expanded
@@ -97,17 +122,21 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 
 	### Vanilla Duty & Administration Expanded
 
-# Vanilla Intrigue Expanded
-	### Vanilla Spymasters Expanded
+### Vanilla Plagues & Plots Expanded
+	## Spymasters
 		- Figure out how your relationship with your spymaster might have an impact on your game.
-
-	### Vanilla Murder Expanded
-		- I wish that there were more events related to murder schemes. Maybe we can keep the regular schemes, and have periodic events that spawn agents ("This guy is the carpenter who is going to saw through the supports of your rival's balcony" or some such type of agents). 
+	## Murder
+		- I wish that there were more variety in events related to murder schemes. Maybe we can keep the regular schemes, and have periodic events that spawn agents ("This guy is the carpenter who is going to saw through the supports of your rival's balcony" or some such type of agents). 
 		- On that note, dynamic agents would be fascinating if we could implement them.
+		- Events that fire during activities 
 
-	### Vanilla Seduction Expanded
+	## Seduction
 
-	### Vanilla Torture Expanded
+	## Torture
+
+	## Doctors
+
+	## Plague Events
 
 # Vanilla Learning Expanded
 	### Vanilla Chaplains Expanded
@@ -122,57 +151,32 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 # Vanilla Prowess Expanded
 	### Vanilla Knights Expanded
 
-# Vanilla Empires Expanded
+### Vanilla Empires Expanded
+	## Holy Roman Empire
+	## Roman Empire
 
 # Vanilla Meritocracies Expanded
 
 # Vanilla Holy Roman Empire Expanded
 
-# Vanilla Republics Expanded
-	- (In a thread all about dissapointment around the mechanics of the Roman Republic) "There's already a system that would be perfect to simulate cursus honorum and make the task of filling up the senate automatic - the merit system of meritocratic realms."
-
-# Vanilla Societies Expanded
+### Vanilla Republics Expanded
+	## Roman Republic
+		- (In a thread all about dissapointment around the mechanics of the Roman Republic) "There's already a system that would be perfect to simulate cursus honorum and make the task of filling up the senate automatic - the merit system of meritocratic realms."
 
 # Vanilla Witches Expanded
 
 # Vanilla Legends Expanded
 	# Fix some Legends not displaying localization correctly if they're not about you (just need to add event triggers)
 
-# Vanilla Noble Houses Expanded
-
-# Vanilla Regular Houses Expanded
-
-# Vanilla Regencies Expanded
-
-# Vanilla Feudalism Expanded
-
-# Vanilla Factions Expanded
-
-# Vanilla Succession Expanded
-
-# Vanilla Claims Expanded
-
-# Vanilla Alliances Expanded
-
-# Vanilla Treaties Expanded
-
-# Vanilla Hostages Expanded
-
-# Vanilla Peasantry Expanded
-
 # Vanilla Diplomacy Expanded
-
-# Vanilla Courtiers Expanded
 
 # Vanilla Memories Expanded?
 
-# Vanilla Gossip Expanded
 
 # Vanilla Crusades Expanded
 
-# Vanilla Adventurers Expanded
-
-# Vanilla Contracts Expanded
+### Vanilla Adventurers Expanded
+	## Contracts
 
 # Vanilla Camps Expanded
 
