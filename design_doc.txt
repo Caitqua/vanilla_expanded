@@ -42,7 +42,8 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 			- You can make a promise to your child that you may or may not be able to keep.
 	## Siblings
 			- Sibling rivalries
-			- 
+			- Wholesome sibling interactions
+				- For these events, I think I'd like it to be an extended event chain, like maybe on its own yearly pulse if it gets randomly fired
 	## Extended Family
 		- Perhaps there could be events that allow you to get claims on distant dynasty members' titles (or vice versa).
 	## Friendships
@@ -158,9 +159,9 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 	# Fix some Legends not displaying localization correctly if they're not about you (just need to add event triggers)
 
 
-# Vanilla Eccentricity Expanded
-	# Vanilla Witches Expanded
-	# Adding a ton of "Supernatural" fanfic-style events with Greek gods tied to where legends exist and tying to traits.
+# Vanilla Eccentricity & Delusion Expanded
+	# Witch Expansion
+	# Supernatural Events & Chains
 
 # Vanilla Diplomacy Expanded
 
