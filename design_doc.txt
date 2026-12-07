@@ -8,7 +8,7 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 		- To this end, we should strive t o minimize events that create characters out of thin air, and instead work with the characters that already exist in the background of the player's story.
 
 
-# Vanilla Rivals & Scoundrels Expanded
+### Vanilla Rivals & Scoundrels Expanded
 	- I think that one of the problems with the Gallowsbait trait is that it's really easy to just get chain-exiled and nobody wants you in their demesne, even if they're hiring you for a contract.
 		- You could possibly mitigate this by being able to exchange a hook on a ruler to get out of an exile. So, you could complete contracts to acquire hooks and use those to continue completing contracts without getting them cancelled by the exile.
 		- Other possible way to mitigate it is via an infamy system, wherein you can "lay low" to get rid of some infamy. I think that there should be a point where it's hard to live in your country, but I also think that the less distance you have to anyone politically connected to your exiler, the lower your infamy.
@@ -16,10 +16,8 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 		- Visit Black Market
 		- Search for Underground Contracts
 	- Public Execution event if an exiled gallowsbait character is executed by a captor
-	# Partner in Crime Friend Type
+	## Partner in Crime Friend Type
 
-	### Vanilla Majesty Expanded
-		- Events related to vassals acknowledging your crown.
 
 ### Vanilla Friends & Family Expanded
 	- In general, I feel like each category should allow for some sort of interaction with each of the different government types.
@@ -62,6 +60,8 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 		- 
 
 ### Vanilla Courts & Courtiers Expanded
+	## Vanilla Majesty Expanded
+		- Events related to vassals acknowledging your crown.
 	## Court  Positions
 		- Throne room duels:
 			- A character with a significantly negative opinion of you challenges you to a duel while you are holding court.
@@ -114,14 +114,6 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 		- Battle Events
 		- Battle injuries
 
-
-# Vanilla Stewardship Expanded
-	### Vanilla Wealth & Avarice Expanded
-
-	### Vanilla Architects & Domains Expanded
-
-	### Vanilla Duty & Administration Expanded
-
 ### Vanilla Plagues & Plots Expanded
 	## Spymasters
 		- Figure out how your relationship with your spymaster might have an impact on your game.
@@ -157,21 +149,22 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 
 # Vanilla Meritocracies Expanded
 
-# Vanilla Holy Roman Empire Expanded
-
 ### Vanilla Republics Expanded
 	## Roman Republic
 		- (In a thread all about dissapointment around the mechanics of the Roman Republic) "There's already a system that would be perfect to simulate cursus honorum and make the task of filling up the senate automatic - the merit system of meritocratic realms."
 
-# Vanilla Witches Expanded
 
 # Vanilla Legends Expanded
 	# Fix some Legends not displaying localization correctly if they're not about you (just need to add event triggers)
 
+
+# Vanilla Eccentricity Expanded
+	# Vanilla Witches Expanded
+	# Adding a ton of "Supernatural" fanfic-style events with Greek gods tied to where legends exist and tying to traits.
+
 # Vanilla Diplomacy Expanded
 
 # Vanilla Memories Expanded?
-
 
 # Vanilla Crusades Expanded
 
