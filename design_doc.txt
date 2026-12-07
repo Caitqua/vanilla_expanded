@@ -1,0 +1,210 @@
+Here are some of my writing goals when writing content for Vanilla Expanded:
+	- Absolutely NO AI-generated content!
+		- I might use AI to help bugfix or diagnose problems, but other than that I think that's where I want to leave the influence.
+	- Events should not show up super frequently. This has two knock-on effects:	
+		1.) It makes each option feel more valuable, since it's the player (hopefully) isn't being inundated 
+		2.) It doesn't throw a bunch of stuff at the player at once.
+	- Event writing should make the NPCs in the character's life more interesting and relevant-feeling to they're goings-on.
+		- To this end, we should strive t o minimize events that create characters out of thin air, and instead work with the characters that already exist in the background of the player's story.
+
+# Vanilla Battles Expanded
+	- Battle Events
+	- Battle injuries
+
+
+# Vanilla Courts Expanded
+	# Court  Positions
+		- Throne room duels:
+			- A character with a significantly negative opinion of you challenges you to a duel while you are holding court.
+			- Two rival vassals come to you to arbitrate a duel to the death between them.
+			- A character who has commit a crime (ergo, someone who is either a Prisoner or who you are able to imprison) comes to you and demands a trial by combat for their freedom.
+	# Council-Related Positions
+		- Hanging a random gallowsbait character (if any non-player ones exist in the local area, then invent one)
+
+# Vanilla Criminality Expanded
+	- I think that one of the problems with the Gallowsbait trait is that it's really easy to just get chain-exiled and nobody wants you in their demesne, even if they're hiring you for a contract.
+		- You could possibly mitigate this by being able to exchange a hook on a ruler to get out of an exile. So, you could complete contracts to acquire hooks and use those to continue completing contracts without getting them cancelled by the exile.
+		- Other possible way to mitigate it is via an infamy system, wherein you can "lay low" to get rid of some infamy. I think that there should be a point where it's hard to live in your country, but I also think that the less distance you have to anyone politically connected to your exiler, the lower your infamy.
+	- One or two Gallowsbait-specific Activities?
+		- Visit Black Market
+		- Search for Underground Contracts
+	- Public Execution event if an exiled gallowsbait character is executed by a captor
+	# Partner in Crime Friend Type
+
+# Vanilla Women Expanded
+	- There isn't a huge difference between playing as men and playing as women, most especially when it comes to the event descriptions. Women had a unique role in medieval Europe, and it would be nice for CK3 to reflect that.
+	- Interactions with children
+	- Interactions with vassals
+	- Interactions
+
+# Vanilla Travelling Expanded
+	- Travelling should be impactful on the other people in your entourage, and you should be able to pick who goes with you.
+	- Larger variety of travel events that can be picked from.
+
+
+	### Vanilla Majesty Expanded
+		- Events related to vassals acknowledging your crown.
+
+### Vanilla Friends & Family Expanded
+	## Children
+		# Small Children
+			- Wards and Wardens came out, but it's been a little while since it came out, and there's a bit of a dearth of events related to being a child, in comparison to the other events, now.
+			- Children & Funerals
+			- Children & Traveling
+			- Childhood Rebellion (your kid dislikes your behavior, and an event pops up where they might develop a trait opposite one of yours)
+		# Adult Children
+			- Your childhood should have a meaningful impact on your character when they become an adult.
+			- Any parenting events we add should also have their corresponding event from the child's perspective.
+	## Parents
+		- A suite of activity-related events wherein your child asks if they can attend an activity.
+		- You should be able to make decisions that affect your child into adulthood. Some events should raise character flags that allow events to fire later on in relation to their children.
+			- For example, if you have made decisions in your child's life to 
+		- Parent trait specific events. 
+			- Things like alcoholic events, lazy events, etc.
+		- Maybe a decision to seek a parent's advice regarding your own child.
+		- Special events with your adult children, if they have positive or negative opinions of you.
+		# Promises
+			- You can make a promise to your child that you may or may not be able to keep.
+	## Siblings
+
+	## Extended Family
+	## Friendships
+		# Best Friendships
+		# Battle Brothers
+			- Battle Brother events and friendship type.
+		# Drinking Buddy
+			- Drinking Buddy friendship
+			- Pouring one out
+		- Pen-pal relationships?
+	## Pets
+		- Greater variety of pet types
+		- Pets participating in battle
+		- 
+
+# Vanilla Martial Expanded
+	### Vanilla Marshals Expanded
+
+	### Vanilla Strategists Expanded
+
+	### Vanilla Overlords & Authority Expanded
+
+	### Vanilla Knights & Gallantry Expanded
+
+# Vanilla Stewardship Expanded
+	### Vanilla Wealth & Avarice Expanded
+
+	### Vanilla Architects & Domains Expanded
+
+	### Vanilla Duty & Administration Expanded
+
+# Vanilla Intrigue Expanded
+	### Vanilla Spymasters Expanded
+		- Figure out how your relationship with your spymaster might have an impact on your game.
+
+	### Vanilla Murder Expanded
+		- I wish that there were more events related to murder schemes. Maybe we can keep the regular schemes, and have periodic events that spawn agents ("This guy is the carpenter who is going to saw through the supports of your rival's balcony" or some such type of agents). 
+		- On that note, dynamic agents would be fascinating if we could implement them.
+
+	### Vanilla Seduction Expanded
+
+	### Vanilla Torture Expanded
+
+# Vanilla Learning Expanded
+	### Vanilla Chaplains Expanded
+
+	### Vanilla Doctors Expanded
+
+	### Vanilla Scholarship Expanded
+		- Maybe you can build an observatory and go eccentric looking at the stars?
+
+	### Vanilla Theology Expanded
+
+# Vanilla Prowess Expanded
+	### Vanilla Knights Expanded
+
+# Vanilla Empires Expanded
+
+# Vanilla Meritocracies Expanded
+
+# Vanilla Holy Roman Empire Expanded
+
+# Vanilla Republics Expanded
+	- (In a thread all about dissapointment around the mechanics of the Roman Republic) "There's already a system that would be perfect to simulate cursus honorum and make the task of filling up the senate automatic - the merit system of meritocratic realms."
+
+# Vanilla Societies Expanded
+
+# Vanilla Witches Expanded
+
+# Vanilla Legends Expanded
+	# Fix some Legends not displaying localization correctly if they're not about you (just need to add event triggers)
+
+# Vanilla Noble Houses Expanded
+
+# Vanilla Regular Houses Expanded
+
+# Vanilla Regencies Expanded
+
+# Vanilla Feudalism Expanded
+
+# Vanilla Factions Expanded
+
+# Vanilla Succession Expanded
+
+# Vanilla Claims Expanded
+
+# Vanilla Alliances Expanded
+
+# Vanilla Treaties Expanded
+
+# Vanilla Hostages Expanded
+
+# Vanilla Peasantry Expanded
+
+# Vanilla Diplomacy Expanded
+
+# Vanilla Courtiers Expanded
+
+# Vanilla Memories Expanded?
+
+# Vanilla Gossip Expanded
+
+# Vanilla Crusades Expanded
+
+# Vanilla Adventurers Expanded
+
+# Vanilla Contracts Expanded
+
+# Vanilla Camps Expanded
+
+# Vanilla Barons Expanded
+
+# Vanilla Commoners Expanded
+	----- Could combine with Vanilla Peasantry Expanded to create Vanilla Commoners Expanded
+
+# Vanilla Artifacts Expanded
+	### Vanilla Heirlooms Expanded
+	### Vanilla Inspirations Expanded
+
+# Vanilla Merchants and Trade Expanded
+	- Perhaps rewrite the somewhat controversial event text
+	- Move the gameplay away from "idling and waiting for events to pop up."
+
+# Vanilla Patronage Expanded
+
+# Vanilla Activities Expanded
+
+# Vanilla Plagues Expanded
+
+# Vanilla Infirmity Expanded
+	----- Maybe you could combine this with Plagues Expanded to make Vanilla Diseases Expanded
+
+# Vanilla Rivalries Expanded
+	----- Could combine with Vanilla Frienships Expanded to make Vanilla Friends and Foes Expanded'
+
+# Vanilla Military Orders Expanded
+
+# Vanilla Secret Societies Expanded
+
+# Vanilla Intelligence Expanded
+
+# Vanilla Genetics Expanded
