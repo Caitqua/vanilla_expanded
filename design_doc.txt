@@ -40,6 +40,22 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 		- Special events with your adult children, if they have positive or negative opinions of you.
 		# Promises
 			- You can make a promise to your child that you may or may not be able to keep.
+
+	## Noble Houses
+		- We need mechanics that cause noble houses to be both more inwardly dynamic, allowing for generational rivalries between father and son (for example), as well as outwardly united, working as a cohesive unit against other noble families.
+		## House Blocs
+			- I've been thinking about importing this from the Japanese feudal government type. It seems like it would allow for larger factionality in the game.
+		## House Favor
+			- This is a number that represents how favored any given character in the house is. It works like Candidate Score in Republics, or in the Holy Roman Empire. Family members can Acknowledge (cast their vote) a House Head out of a list of the top contenders. It can be increased by:
+				- Swaying members of your House to have a positive Opinion of you.
+ 				- Increasing your title rank (from count to duke, or king to emperor).
+  				- Performing acts of service to the House (sacrificing resources or making decisions in events that is a detriment to you, but buffs other members of your House).
+		## House Unity
+			- This is a number that represents the cohesion of the noble house, and how willing its members are to turn against each other. It is affected by:
+				- House members having lower opinions of each other.
+				- Can't come up with anything else.
+
+
 	## Siblings
 			- Sibling rivalries
 			- Wholesome sibling interactions
@@ -84,6 +100,8 @@ Here are some of my writing goals when writing content for Vanilla Expanded:
 	## Knights
 
 	## Peasants
+
+	## House Rivalries
 
 
 ### Vanilla Feudalism Expanded
