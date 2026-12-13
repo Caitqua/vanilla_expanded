@@ -1,0 +1,50 @@
+﻿# Prefer volunteers, then intrigue. A usable hook adds 100 in the invitation.
+vcce_ai_attempt_rescue = {
+	vcce_found_prison_break_effect = yes
+	set_variable = vcce_ai_rescue
+	save_scope_as = vcce_picker_head
+	vcce_build_inside_candidate_list_effect = yes
+	if = {
+		limit = {
+			vcce_conspiracy_roster_has_room = yes
+			has_variable_list = vcce_conspiracy_recruit_candidates
+		}
+		ordered_in_list = {
+			variable = vcce_conspiracy_recruit_candidates
+			max = 1
+			check_range_bounds = no
+			limit = {
+				is_ai = yes
+				is_incapable = no
+				NOT = { is_scheming_against = { target = scope:vcce_conspiracy_prisoner.imprisoner type = vcce_prison_break_scheme } }
+				OR = {
+					vcce_recruit_picker_candidate_acceptance >= 0
+					AND = {
+						scope:vcce_picker_head = { has_usable_hook = prev }
+						vcce_recruit_picker_candidate_acceptance >= -100
+					}
+				}
+			}
+			order_by = {
+				value = intrigue
+				if = { limit = { vcce_recruit_picker_candidate_acceptance >= 0 } add = 200 }
+			}
+			save_scope_as = vcce_support_actor
+		}
+	}
+	if = {
+		limit = { exists = scope:vcce_support_actor }
+		scope:vcce_support_actor = { save_scope_as = vcce_recruit_candidate }
+		vcce_start_inside_break_effect = yes
+	}
+	if = {
+		limit = { exists = var:vcce_prison_break_scheme }
+		if = {
+			limit = { vcce_conspiracy_recruit_acceptance_score < 0 }
+			use_hook = scope:vcce_support_actor
+		}
+		vcce_commit_conspiracy_recruitment_effect = yes
+		add_character_flag = { flag = vcce_ai_rescue_cooldown years = 3 }
+	}
+	else = { vcce_clear_conspiracy_effect = yes }
+}

@@ -1,0 +1,21 @@
+﻿# A member of the captor's household, not the captor.
+vcce_agent_jailor = {
+	valid_agent_for_slot = {
+		is_courtier_of = scope:target
+		this != scope:target
+	}
+	contribution_type = success_chance
+	contribution = {
+		add = {
+			value = intrigue
+			multiply = 0.5
+			desc = scheme_agent_aptitude.skill.intrigue
+		}
+		add = {
+			value = stewardship
+			multiply = 0.25
+			desc = scheme_agent_aptitude.skill.stewardship
+		}
+		max = 15
+	}
+}

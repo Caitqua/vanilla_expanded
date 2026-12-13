@@ -1,0 +1,14 @@
+﻿# Character scope: the conspiracy head.
+vcce_conspiracy_roster_has_room = {
+	vcce_conspiracy_member_count < vcce_conspiracy_capacity
+}
+
+# A promotion or second duty assigned to one person does not add a new member.
+vcce_conspiracy_member_already_counted = {
+	OR = {
+		is_target_in_variable_list = { name = vcce_active_co_conspirators target = $CHARACTER$ }
+		var:vcce_conspiracy_general ?= $CHARACTER$
+		var:vcce_conspiracy_siege_member ?= $CHARACTER$
+		var:vcce_conspiracy_ally ?= $CHARACTER$
+	}
+}

@@ -1,0 +1,123 @@
+﻿vcce_free_prisoner_cb = {
+	group = de_jure
+	icon = fp3_free_house_member
+	interface_priority = 17
+	war_name = vcce_free_prisoner_war_name
+	war_name_base = DEJURE_WAR_NAME_BASE
+	cb_name = vcce_free_prisoner_cb_name
+	cb_name_no_target = vcce_free_prisoner_cb_name
+
+	target_titles = none
+	should_show_war_goal_subview = no
+	on_primary_attacker_death = invalidate
+	on_primary_defender_death = invalidate
+	transfer_behavior = invalidate
+	attacker_allies_inherit = no
+	defender_allies_inherit = no
+	ai = no
+
+	attacker_ticking_warscore = 0
+	defender_ticking_warscore = 0.1
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+	defender_score_from_occupation_scale = 150
+	max_attacker_score_from_battles = 150
+	max_defender_score_from_battles = 150
+	max_attacker_score_from_occupation = 150
+	max_defender_score_from_occupation = 150
+	full_occupation_by_attacker_gives_victory = yes
+	full_occupation_by_defender_gives_victory = yes
+	attacker_capital_gives_war_score = yes
+	defender_capital_gives_war_score = yes
+	imprisonment_by_attacker_give_war_score = yes
+	imprisonment_by_defender_give_war_score = yes
+
+	allowed_for_character = {
+		vcce_is_free_prisoner_siege_head = yes
+		NOT = { exists = var:vcce_free_prisoner_war }
+		var:vcce_conspiracy_prisoner ?= { is_alive = yes is_imprisoned = yes }
+	}
+	allowed_against_character = {
+		scope:attacker.var:vcce_conspiracy_prisoner ?= { vcce_cb_prisoner_is_held_by_defender = yes }
+	}
+	valid_to_start = {
+		scope:attacker = {
+			vcce_is_free_prisoner_siege_head = yes
+			NOT = { exists = var:vcce_free_prisoner_war }
+			var:vcce_conspiracy_prisoner ?= { vcce_cb_prisoner_is_held_by_defender = yes }
+		}
+	}
+
+	cost = {
+		prestige = {
+			add = {
+				value = minor_prestige_value
+				desc = CB_BASE_COST
+			}
+			multiply = common_cb_prestige_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+		scope:war ?= {
+			set_variable = { name = vcce_cb_named_prisoner value = scope:attacker.var:vcce_conspiracy_prisoner }
+			scope:attacker = {
+				set_variable = { name = vcce_free_prisoner_war value = scope:war }
+				vcce_join_free_prisoner_war_with_recruited_ally_effect = yes
+			}
+		}
+	}
+
+	on_victory_desc = { desc = vcce_free_prisoner_cb_victory }
+	on_white_peace_desc = { desc = vcce_free_prisoner_cb_white_peace }
+	on_defeat_desc = { desc = vcce_free_prisoner_cb_defeat }
+	on_invalidated_desc = { desc = vcce_free_prisoner_cb_invalidated }
+
+	should_invalidate = {
+		NOT = { vcce_cb_free_prisoner_war_has_valid_objective = yes }
+	}
+
+	on_victory = {
+		on_victory_effect = yes
+		if = {
+			limit = { vcce_cb_free_prisoner_war_has_valid_objective = yes }
+			scope:war.var:vcce_cb_named_prisoner = { save_scope_as = vcce_war_rescued_prisoner }
+			scope:attacker = {
+				set_variable = { name = vcce_rescue_captor value = scope:defender }
+				add_character_flag = vcce_resolving_prison_break
+			}
+			scope:vcce_war_rescued_prisoner = {
+				release_from_prison = yes
+				if = {
+					limit = { is_alive = yes is_imprisoned = no }
+					add_opinion = { target = scope:attacker modifier = vcce_rescued_from_prison_opinion }
+				}
+			}
+			scope:attacker = {
+				if = {
+					limit = { scope:vcce_war_rescued_prisoner = { is_alive = yes is_imprisoned = no } }
+					vcce_notify_rescue_result = { RESULT = vcce_rescue_war_success }
+				}
+				else = { vcce_notify_rescue_result = { RESULT = vcce_rescue_war_failed } }
+				vcce_clear_conspiracy_effect = yes
+			}
+		}
+		vcce_detach_free_prisoner_war_effect = yes
+	}
+
+	on_white_peace = {
+		on_white_peace_effect = yes
+		vcce_detach_free_prisoner_war_effect = yes
+	}
+
+	on_defeat = {
+		on_defeat_effect = yes
+		vcce_detach_free_prisoner_war_effect = yes
+	}
+
+	on_invalidated = {
+		vcce_detach_free_prisoner_war_effect = yes
+	}
+}

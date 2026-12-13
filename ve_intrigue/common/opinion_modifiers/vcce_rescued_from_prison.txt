@@ -1,0 +1,5 @@
+﻿vcce_rescued_from_prison_opinion = {
+	opinion = 30
+	years = 10
+	decaying = yes
+}

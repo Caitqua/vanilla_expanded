@@ -1,0 +1,74 @@
+﻿yearly_playable_pulse = {
+	on_actions = { vcce_ai_consider_rescue }
+}
+
+vcce_ai_consider_rescue = {
+	trigger = { vcce_ai_rescue_head = yes }
+	effect = {
+		random_spouse = {
+			limit = { vcce_ai_rescue_target = { HEAD = root } }
+			save_scope_as = vcce_conspiracy_prisoner
+		}
+		if = {
+			limit = { NOT = { exists = scope:vcce_conspiracy_prisoner } }
+			random_close_family_member = {
+				limit = { vcce_ai_rescue_target = { HEAD = root } }
+				save_scope_as = vcce_conspiracy_prisoner
+			}
+		}
+		if = {
+			limit = { exists = scope:vcce_conspiracy_prisoner }
+			vcce_ai_attempt_rescue = yes
+		}
+	}
+}
+
+on_death = { on_actions = { vcce_ai_rescue_head_died } }
+vcce_ai_rescue_head_died = {
+	trigger = {
+		has_variable = vcce_conspiracy_active
+		var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+		exists = var:vcce_conspiracy_prisoner
+	}
+	effect = {
+		vcce_notify_rescue_result = { RESULT = vcce_rescue_leader_died }
+		vcce_clear_conspiracy_effect = yes
+	}
+}
+
+# ROOT stays the prisoner throughout this callback.
+on_imprison = {
+	on_actions = { vcce_ai_immediate_rescue }
+}
+
+vcce_ai_immediate_rescue = {
+	trigger = { is_alive = yes is_imprisoned = yes exists = imprisoner }
+	effect = {
+		save_scope_as = vcce_conspiracy_prisoner
+		every_spouse = { add_to_temporary_list = vcce_rescue_contacts }
+		every_ally = { add_to_temporary_list = vcce_rescue_contacts }
+		every_relation = { type = lover add_to_temporary_list = vcce_rescue_contacts }
+		every_relation = { type = soulmate add_to_temporary_list = vcce_rescue_contacts }
+		every_close_family_member = { add_to_temporary_list = vcce_rescue_contacts }
+		every_relation = { type = friend add_to_temporary_list = vcce_rescue_contacts }
+		every_relation = { type = best_friend add_to_temporary_list = vcce_rescue_contacts }
+
+		every_in_list = {
+			list = vcce_rescue_contacts
+			limit = { vcce_ai_rescue_head = yes }
+			# Check inside the loop so a successful launch blocks later attempts.
+			save_temporary_scope_as = vcce_immediate_head
+			if = {
+				limit = {
+					NOT = { is_in_list = vcce_rescue_checked }
+					root = { vcce_ai_rescue_target = { HEAD = scope:vcce_immediate_head } }
+				}
+				add_to_temporary_list = vcce_rescue_checked
+				random = {
+					chance = vcce_immediate_rescue_chance
+					vcce_ai_attempt_rescue = yes
+				}
+			}
+		}
+	}
+}

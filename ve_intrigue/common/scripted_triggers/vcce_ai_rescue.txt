@@ -1,0 +1,32 @@
+﻿vcce_ai_rescue_head = {
+	is_alive = yes
+	is_ai = yes
+	is_landed = yes
+	is_adult = yes
+	is_imprisoned = no
+	is_incapable = no
+	NOR = {
+		has_variable = vcce_conspiracy_active
+		has_character_flag = vcce_ai_rescue_cooldown
+	}
+}
+
+# Prisoner scope. HEAD is the potential rescuer.
+vcce_ai_rescue_target = {
+	is_alive = yes
+	is_imprisoned = yes
+	imprisoner = {
+		is_alive = yes
+		this != $HEAD$
+		in_diplomatic_range = $HEAD$
+	}
+	$HEAD$ = { opinion = { target = prev value >= 0 } }
+	NOT = {
+		any_in_list = {
+			variable = vcce_prisoner_conspiracy_heads
+			is_alive = yes
+			has_variable = vcce_conspiracy_active
+			var:vcce_conspiracy_prisoner ?= prev
+		}
+	}
+}

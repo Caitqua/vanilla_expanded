@@ -1,0 +1,17 @@
+﻿l_english:
+ game_concept_vcce_conspiracy_head: "Conspiracy Head"
+ game_concept_vcce_conspiracy_head_desc: "#color:{1.0,0.4,0.74} #italic The character who leads the conspiracy and directs its members toward a shared goal.#!#!"
+ game_concept_vcce_conspiracy_target: "Conspiracy Target"
+ game_concept_vcce_conspiracy_target_desc: "#color:{1.0,0.4,0.74} #italic The character the conspiracy's goal is about. For Free Prisoner, this is the prisoner, not the captor.#!#!"
+ vcce_hud_conspiracy_head_label: "[vcce_conspiracy_head|E]"
+ vcce_hud_conspiracy_target_label: "[vcce_conspiracy_target|E]"
+
+ game_concept_vcce_conspiracy_goal: "Conspiracy Goal"
+ game_concept_vcce_conspiracy_goal_desc: "#color:{1.0,0.4,0.74} #italic # TODO: Placeholder Text#!#!"
+ vcce_hud_conspiracy_goal_header: "[Concept('vcce_conspiracy_goal', 'Goal')|E]: [GetPlayer.Custom('VCCEConspiracyGoalTitle')]"
+ vcce_hud_conspiracy_goal_unknown: "#color:{1.0,0.4,0.74} #italic # TODO: Placeholder Text#!#!"
+ vcce_hud_conspiracy_goal_named_prisoner: "Free [GetPlayer.MakeScope.Var('vcce_conspiracy_prisoner').Char.GetTitledFirstName]"
+
+ game_concept_vcce_co_conspirators: "Co-Conspirators"
+ game_concept_vcce_co_conspirators_desc: "#color:{1.0,0.4,0.74} #italic # TODO: Placeholder Text#!#!"
+ vcce_co_conspirators_header: "Your [vcce_co_conspirators|E]"

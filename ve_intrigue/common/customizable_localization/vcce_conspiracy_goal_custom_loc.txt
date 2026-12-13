@@ -1,0 +1,45 @@
+﻿VCCEConspiracyGoalTitle = {
+	type = character
+
+	# Use the prisoner for a Free Prisoner goal, including saves from before goal types were stored.
+	text = {
+		trigger = {
+			exists = var:vcce_conspiracy_prisoner
+			trigger_if = {
+				limit = { has_variable = vcce_conspiracy_goal_type }
+				var:vcce_conspiracy_goal_type = flag:vcce_goal_free_prisoner
+			}
+		}
+		localization_key = vcce_hud_conspiracy_goal_named_prisoner
+	}
+
+	text = {
+		trigger = {
+			has_variable = vcce_conspiracy_goal_type
+			var:vcce_conspiracy_goal_type = flag:vcce_goal_free_prisoner
+		}
+		localization_key = vcce_conspiracy_free_prisoner_decision_title
+	}
+
+	text = {
+		trigger = {
+			has_variable = vcce_conspiracy_goal_type
+			var:vcce_conspiracy_goal_type = flag:vcce_goal_blood_feud
+		}
+		localization_key = vcce_conspiracy_blood_feud_decision_title
+	}
+
+	# Old saves have no goal type; a saved prisoner identifies the Free Prisoner goal.
+	text = {
+		trigger = {
+			NOT = { has_variable = vcce_conspiracy_goal_type }
+			has_variable = vcce_conspiracy_prisoner
+		}
+		localization_key = vcce_conspiracy_free_prisoner_decision_title
+	}
+
+	text = {
+		localization_key = vcce_hud_conspiracy_goal_unknown
+		fallback = yes
+	}
+}

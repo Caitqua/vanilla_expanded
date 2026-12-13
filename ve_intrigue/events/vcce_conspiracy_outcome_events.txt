@@ -1,0 +1,65 @@
+﻿namespace = vcce_outcome
+
+# Read saved scopes only. The conspiracy may be gone when the letter opens.
+vcce_outcome.0001 = {
+	type = letter_event
+	sender = scope:vcce_letter_sender
+	opening = vcce_outcome.0001.opening
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					OR = {
+						scope:vcce_letter_outcome = flag:vcce_free_prisoner_cancelled_missing
+						NOT = { exists = scope:vcce_closed_prisoner }
+					}
+				}
+				desc = vcce_free_prisoner_cancelled_missing
+			}
+			triggered_desc = {
+				trigger = { scope:vcce_letter_outcome = flag:vcce_free_prisoner_cancelled_dead }
+				desc = vcce_free_prisoner_cancelled_dead
+			}
+			triggered_desc = {
+				trigger = { scope:vcce_letter_outcome = flag:vcce_free_prisoner_cancelled_released }
+				desc = vcce_free_prisoner_cancelled_released
+			}
+			triggered_desc = {
+				trigger = { scope:vcce_letter_outcome = flag:vcce_rescue_disbanded }
+				desc = vcce_rescue_disbanded
+			}
+			triggered_desc = {
+				trigger = { scope:vcce_letter_outcome = flag:vcce_rescue_executed }
+				desc = vcce_rescue_executed
+			}
+			triggered_desc = {
+				trigger = { scope:vcce_letter_outcome = flag:vcce_rescue_failed }
+				desc = vcce_rescue_failed
+			}
+			triggered_desc = {
+				trigger = { scope:vcce_letter_outcome = flag:vcce_rescue_interrupted }
+				desc = vcce_rescue_interrupted
+			}
+			triggered_desc = {
+				trigger = { scope:vcce_letter_outcome = flag:vcce_rescue_leader_died }
+				desc = vcce_rescue_leader_died
+			}
+			triggered_desc = {
+				trigger = { scope:vcce_letter_outcome = flag:vcce_rescue_succeeded }
+				desc = vcce_rescue_succeeded
+			}
+			triggered_desc = {
+				trigger = { scope:vcce_letter_outcome = flag:vcce_rescue_war_failed }
+				desc = vcce_rescue_war_failed
+			}
+			triggered_desc = {
+				trigger = { scope:vcce_letter_outcome = flag:vcce_rescue_war_success }
+				desc = vcce_rescue_war_success
+			}
+			desc = vcce_free_prisoner_cancelled_missing
+		}
+	}
+	option = {
+		name = vcce_outcome.0001.a
+	}
+}

@@ -1,0 +1,56 @@
+﻿# Character scope: Martial governs the siege route, Intrigue governs the prison break.
+vcce_conspiracy_lead_skill = {
+	value = 0
+	if = {
+		limit = { var:vcce_conspiracy_route ?= flag:vcce_route_siege }
+		add = martial
+	}
+	else = { add = intrigue }
+}
+
+# Mirrors the portrait aptitude bands (skill times four).
+vcce_conspiracy_capacity = {
+	value = 2
+	if = { limit = { vcce_conspiracy_lead_skill >= 5 } add = 1 }
+	if = { limit = { vcce_conspiracy_lead_skill >= 10 } add = 1 }
+	if = { limit = { vcce_conspiracy_lead_skill >= 15 } add = 1 }
+	if = { limit = { vcce_conspiracy_lead_skill >= 20 } add = 1 }
+}
+
+# Count living members, including specialists stored separately in older saves.
+vcce_conspiracy_member_count = {
+	value = 0
+	every_in_list = {
+		variable = vcce_active_co_conspirators
+		limit = { is_alive = yes }
+		add = 1
+	}
+	if = {
+		limit = {
+			var:vcce_conspiracy_general ?= { is_alive = yes }
+			NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = var:vcce_conspiracy_general } }
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			var:vcce_conspiracy_siege_member ?= { is_alive = yes }
+			NOT = {
+				var:vcce_conspiracy_general ?= var:vcce_conspiracy_siege_member
+			}
+			NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = var:vcce_conspiracy_siege_member } }
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			var:vcce_conspiracy_ally ?= { is_alive = yes }
+			NOR = {
+				var:vcce_conspiracy_general ?= var:vcce_conspiracy_ally
+				var:vcce_conspiracy_siege_member ?= var:vcce_conspiracy_ally
+				is_target_in_variable_list = { name = vcce_active_co_conspirators target = var:vcce_conspiracy_ally }
+			}
+		}
+		add = 1
+	}
+}

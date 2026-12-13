@@ -1,0 +1,77 @@
+﻿namespace = vcce_conspiracy_init
+
+vcce_conspiracy_init.0001 = { # Prison Break conspiracy
+	type = character_event
+	title = vcce_conspiracy_init.0001.t
+	desc = vcce_conspiracy_init.0001.desc
+
+	theme = prison
+	override_background = dungeon
+
+	option = { # We'll have to break them out of prison.
+		name = vcce_conspiracy_init.0001.optA
+		# TODO: Set up the first conspiracy path.
+		skill = intrigue
+
+		if = {
+			limit = {
+				NOT = { has_variable = vcce_conspiracy_active }
+				scope:vcce_conspiracy_prisoner ?= { is_alive = yes is_imprisoned = yes }
+			}
+			vcce_found_prison_break_effect = yes
+		}
+	}
+
+	option = { # Go to war to siege the castle.
+		name = vcce_conspiracy_init.0001.optB
+
+		skill = martial
+
+		if = {
+			limit = {
+				NOT = { has_variable = vcce_conspiracy_active }
+				scope:vcce_conspiracy_prisoner ?= { is_alive = yes is_imprisoned = yes }
+			}
+			set_variable = { name = vcce_conspiracy_prisoner value = scope:vcce_conspiracy_prisoner }
+			set_variable = { name = vcce_conspiracy_goal_type value = flag:vcce_goal_free_prisoner }
+			set_variable = { name = vcce_conspiracy_route value = flag:vcce_route_siege }
+			set_variable = vcce_conspiracy_active
+			vcce_refresh_free_prisoner_subject_effect = yes
+			vcce_refresh_conspiracy_roster_display_effect = yes
+		}
+	}
+
+	option = {
+		name = vcce_conspiracy_init.0001.optD
+	}
+}
+
+vcce_conspiracy_init.0002 = {
+	type = character_event
+	title = vcce_conspiracy_init.0002.t
+	desc = vcce_conspiracy_init.0002.desc
+
+	option = {
+		name = vcce_conspiracy_init.0002.optA
+		# TODO: Set up the first conspiracy path.
+		set_variable = { name = vcce_conspiracy_goal_type value = flag:vcce_goal_blood_feud }
+		set_variable = vcce_conspiracy_active
+	}
+
+	option = {
+		name = vcce_conspiracy_init.0002.optB
+		# TODO: Set up the second conspiracy path.
+		set_variable = { name = vcce_conspiracy_goal_type value = flag:vcce_goal_blood_feud }
+		set_variable = vcce_conspiracy_active
+	}
+
+	option = {
+		name = vcce_conspiracy_init.0002.optC
+		# TODO: Set up the third conspiracy path.
+		set_variable = { name = vcce_conspiracy_goal_type value = flag:vcce_goal_blood_feud }
+		set_variable = vcce_conspiracy_active
+	}
+	option = {
+		name = vcce_conspiracy_init.0002.optD
+	}
+}

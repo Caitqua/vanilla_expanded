@@ -1,0 +1,35 @@
+﻿# Append to vanilla hooks. Their root is the released or deceased character.
+on_release_from_prison = {
+	on_actions = { vcce_free_prisoner_subject_unavailable }
+}
+
+on_death = {
+	on_actions = { vcce_free_prisoner_subject_died }
+}
+
+vcce_free_prisoner_subject_died = {
+	trigger = { has_variable_list = vcce_prisoner_conspiracy_heads }
+	effect = {
+		# The death callback can run before the character's alive flag changes.
+		save_scope_value_as = { name = vcce_free_prisoner_death_notice value = yes }
+		vcce_on_free_prisoner_subject_unavailable_effect = yes
+	}
+}
+
+vcce_free_prisoner_subject_unavailable = {
+	trigger = { has_variable_list = vcce_prisoner_conspiracy_heads }
+	effect = { vcce_on_free_prisoner_subject_unavailable_effect = yes }
+}
+
+# Safety net for active goals carried over from an older save.
+quarterly_playable_pulse = {
+	on_actions = { vcce_free_prisoner_maintenance }
+}
+
+vcce_free_prisoner_maintenance = {
+	trigger = {
+		has_variable = vcce_conspiracy_active
+		var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+	}
+	effect = { vcce_refresh_free_prisoner_subject_effect = yes }
+}

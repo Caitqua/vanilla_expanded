@@ -1,0 +1,40 @@
+﻿namespace = vcce_conspiracies_backend
+
+vcce_conspiracies_backend.0001 = {
+	type = character_event
+	title = ve_intrigue_conspiracy_found.0001.t
+	desc = ve_intrigue_conspiracy_found.0001.desc
+	theme = intrigue
+
+	trigger = { NOT = { has_variable = ve_intrigue_conspiracy_active } }
+
+	option = {
+		name = ve_intrigue_conspiracy_role_ransom
+		if = {
+			limit = { NOT = { has_variable = ve_intrigue_conspiracy_active } }
+			set_variable = { name = ve_intrigue_conspiracy_active value = yes }
+			set_variable = { name = ve_intrigue_conspiracy_goal value = flag:free_prisoner }
+			set_variable = { name = ve_intrigue_conspiracy_starting_position value = 1 }
+		}
+	}
+
+	option = {
+		name = ve_intrigue_conspiracy_role_break
+		if = {
+			limit = { NOT = { has_variable = ve_intrigue_conspiracy_active } }
+			set_variable = { name = ve_intrigue_conspiracy_active value = yes }
+			set_variable = { name = ve_intrigue_conspiracy_goal value = flag:free_prisoner }
+			set_variable = { name = ve_intrigue_conspiracy_starting_position value = 2 }
+		}
+	}
+
+	option = {
+		name = ve_intrigue_conspiracy_role_siege
+		if = {
+			limit = { NOT = { has_variable = ve_intrigue_conspiracy_active } }
+			set_variable = { name = ve_intrigue_conspiracy_active value = yes }
+			set_variable = { name = ve_intrigue_conspiracy_goal value = flag:free_prisoner }
+			set_variable = { name = ve_intrigue_conspiracy_starting_position value = 3 }
+		}
+	}
+}

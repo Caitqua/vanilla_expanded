@@ -1,0 +1,55 @@
+﻿vcce_recruit_rescue_ally_interaction = {
+	category = interaction_category_diplomacy
+	interface_priority = 59
+	icon = alliance
+	desc = vcce_recruit_rescue_ally_interaction_desc
+	send_name = vcce_recruit_rescue_ally_interaction
+	greeting = positive
+	ai_instant_response = yes
+
+	is_shown = { vcce_can_recruit_free_prisoner_ally = yes }
+	is_valid = { vcce_can_recruit_free_prisoner_ally = yes }
+
+	on_accept = {
+		if = {
+			limit = { vcce_can_recruit_free_prisoner_ally = yes }
+			scope:actor = {
+				set_variable = { name = vcce_conspiracy_ally value = scope:recipient }
+				vcce_join_free_prisoner_war_with_recruited_ally_effect = yes
+			}
+		}
+	}
+
+	ai_accept = {
+		base = -35
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+		modifier = {
+			add = 40
+			desc = vcce_rescue_ally_prisoner_family_reason
+			scope:recipient = {
+				OR = {
+					is_close_or_extended_family_of = scope:actor.var:vcce_conspiracy_prisoner
+					is_spouse_of = scope:actor.var:vcce_conspiracy_prisoner
+				}
+			}
+		}
+		modifier = {
+			add = 20
+			desc = vcce_rescue_ally_existing_ties_reason
+			scope:recipient = {
+				OR = {
+					is_close_or_extended_family_of = scope:actor
+					is_spouse_of = scope:actor
+					is_allied_to = scope:actor
+				}
+			}
+		}
+	}
+
+	ai_potential = { always = no }
+}

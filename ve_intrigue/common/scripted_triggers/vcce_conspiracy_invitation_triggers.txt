@@ -1,0 +1,54 @@
+﻿vcce_invitation_candidate_is_eligible = {
+	scope:actor = {
+		has_variable = vcce_conspiracy_active
+		exists = scope:recipient
+		is_target_in_variable_list = { name = vcce_conspiracy_recruit_candidates target = scope:recipient }
+		custom_tooltip = {
+			text = vcce_conspiracy_capacity_full
+			OR = {
+				vcce_conspiracy_roster_has_room = yes
+				vcce_conspiracy_member_already_counted = { CHARACTER = scope:recipient }
+			}
+		}
+		trigger_if = {
+			limit = { has_character_flag = vcce_recruiting_conspiracy_general }
+			has_variable = vcce_conspiracy_route
+			var:vcce_conspiracy_route = flag:vcce_route_siege
+			NAND = { has_variable = vcce_conspiracy_general var:vcce_conspiracy_general = { is_alive = yes } }
+			scope:recipient = { can_be_commander_basic_trigger = { ARMY_OWNER = scope:actor } can_be_commander_now_trigger = { ARMY_OWNER = scope:actor } }
+		}
+		trigger_else_if = {
+			limit = { has_character_flag = vcce_recruiting_conspiracy_siege }
+			has_variable = vcce_conspiracy_route
+			var:vcce_conspiracy_route = flag:vcce_route_prison_break
+			NAND = { has_variable = vcce_conspiracy_siege_member var:vcce_conspiracy_siege_member = { is_alive = yes } }
+			has_variable = vcce_conspiracy_prisoner
+			var:vcce_conspiracy_prisoner = {
+				is_imprisoned = yes
+				exists = imprisoner
+				imprisoner = {
+					scope:recipient = { is_courtier_of = prev }
+				}
+			}
+			trigger_if = {
+				limit = { has_variable = vcce_support_recruiter }
+				var:vcce_support_recruiter = { is_alive = yes is_imprisoned = no }
+				is_target_in_variable_list = { name = vcce_active_co_conspirators target = var:vcce_support_recruiter }
+				trigger_if = {
+					limit = { has_character_flag = vcce_support_use_hook }
+					var:vcce_support_recruiter = { has_usable_hook = scope:recipient }
+				}
+			}
+			NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:recipient } }
+		}
+		trigger_else = {
+			NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:recipient } }
+		}
+		scope:recipient = {
+			is_alive = yes
+			is_adult = yes
+			is_imprisoned = no
+			this != scope:actor
+		}
+	}
+}

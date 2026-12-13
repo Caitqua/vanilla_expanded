@@ -1,0 +1,32 @@
+﻿# Fast exit before attaching a GUI data model to an icon; only available on the debug overlay.
+vcce_debug_map_has_pin = {
+	scope = province
+	is_shown = {
+		any_in_global_list = {
+			variable = vcce_active_conspiracy_heads
+			vcce_debug_map_active_rescue = yes
+			OR = {
+				location ?= root
+				var:vcce_conspiracy_prisoner.location ?= root
+			}
+		}
+	}
+}
+
+vcce_debug_map_head_pin = {
+	scope = character
+	saved_scopes = { vcce_map_province }
+	is_shown = {
+		vcce_debug_map_active_rescue = yes
+		location ?= scope:vcce_map_province
+	}
+}
+
+vcce_debug_map_prisoner_pin = {
+	scope = character
+	saved_scopes = { vcce_map_province }
+	is_shown = {
+		vcce_debug_map_active_rescue = yes
+		var:vcce_conspiracy_prisoner.location ?= scope:vcce_map_province
+	}
+}

@@ -1,0 +1,62 @@
+﻿# Standalone perk unlock: choose the prisoner; the scheme itself targets the jailor.
+vcce_start_prison_break = {
+	icon = icon_scheme_abduct
+	category = interaction_category_hostile
+	interface_priority = 69
+	send_name = START_SCHEME
+	auto_accept = yes
+	ignores_pending_interaction_block = yes
+	desc = vcce_start_prison_break_desc
+
+	is_shown = {
+		scope:actor = { has_perk = prison_feudal_complex_perk }
+		scope:recipient = {
+			is_alive = yes
+			is_imprisoned = yes
+			exists = imprisoner
+			this != scope:actor
+			NOT = { is_imprisoned_by = scope:actor }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			is_adult = yes
+			is_imprisoned = no
+			can_start_scheme = {
+				type = vcce_prison_break_scheme
+				target_character = scope:recipient.imprisoner
+			}
+			NOT = {
+				is_scheming_against = {
+					target = scope:recipient.imprisoner
+					type = vcce_prison_break_scheme
+				}
+			}
+		}
+		exceptional_diplo_range_trigger = {
+			CHARACTER = scope:actor
+			TARGET = scope:recipient.imprisoner
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			start_scheme = {
+				type = vcce_prison_break_scheme
+				target_character = scope:recipient.imprisoner
+				save_scope_as = vcce_personal_break_scheme
+			}
+		}
+		if = {
+			limit = { exists = scope:vcce_personal_break_scheme }
+			scope:vcce_personal_break_scheme = {
+				set_variable = vcce_break_standalone
+				set_variable = { name = vcce_break_prisoner value = scope:recipient }
+			}
+		}
+	}
+
+	# The perk enables player use; no new autonomous AI behavior in this pass.
+	ai_potential = { always = no }
+}

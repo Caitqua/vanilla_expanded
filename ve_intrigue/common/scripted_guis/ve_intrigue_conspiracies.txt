@@ -1,0 +1,306 @@
+﻿
+ve_intrigue_conspiracy_state = {
+	scope = character
+	is_shown = { has_variable = ve_intrigue_conspiracy_active }
+}
+ve_intrigue_conspiracy_disband = {
+	scope = character
+	is_valid = { is_ai = no has_variable = ve_intrigue_conspiracy_active }
+	effect = {
+		remove_variable = ve_intrigue_conspiracy_active
+		remove_variable = ve_intrigue_conspiracy_goal
+		remove_variable = ve_intrigue_conspiracy_starting_position
+		remove_variable = ve_intrigue_conspiracy_target
+		remove_variable = ve_intrigue_conspiracy_ransom
+		remove_variable = ve_intrigue_conspiracy_break
+		remove_variable = ve_intrigue_conspiracy_siege
+	}
+}
+
+ve_intrigue_conspiracy_show_role_ransom = {
+	scope = character
+	is_shown = {
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			NOT = { has_variable = ve_intrigue_conspiracy_starting_position } # Preserve the earlier prototype's roster on existing saves.
+			var:ve_intrigue_conspiracy_starting_position ?= 1
+		}
+	}
+}
+
+ve_intrigue_conspiracy_pick_role_ransom = {
+	scope = character
+	is_shown = {
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			NOT = { has_variable = ve_intrigue_conspiracy_starting_position } # Preserve the earlier prototype's roster on existing saves.
+			var:ve_intrigue_conspiracy_starting_position ?= 1
+		}
+		NOT = { var:ve_intrigue_conspiracy_ransom ?= { is_alive = yes } }
+	}
+	is_valid = {
+		is_ai = no
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			NOT = { has_variable = ve_intrigue_conspiracy_starting_position } # Preserve the earlier prototype's roster on existing saves.
+			var:ve_intrigue_conspiracy_starting_position ?= 1
+		}
+		NOT = { var:ve_intrigue_conspiracy_ransom ?= { is_alive = yes } }
+	}
+	effect = {
+		set_variable = { name = ve_intrigue_conspiracy_requested_role value = 1 }
+		remove_variable = ve_intrigue_conspiracy_selected_candidate
+		clear_variable_list = ve_intrigue_conspiracy_candidates
+		every_courtier = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_imprisoned = no
+				NOT = { this = root }
+				save_temporary_scope_as = ve_intrigue_picker_scan_courtier
+				root = {
+					NOT = { var:ve_intrigue_conspiracy_ransom ?= { this = scope:ve_intrigue_picker_scan_courtier } }
+					NOT = { var:ve_intrigue_conspiracy_break ?= { this = scope:ve_intrigue_picker_scan_courtier } }
+					NOT = { var:ve_intrigue_conspiracy_siege ?= { this = scope:ve_intrigue_picker_scan_courtier } }
+				}
+			}
+			root = { add_to_variable_list = { name = ve_intrigue_conspiracy_candidates target = prev } }
+		}
+	}
+}
+
+ve_intrigue_conspiracy_show_role_break = {
+	scope = character
+	is_shown = {
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			NOT = { has_variable = ve_intrigue_conspiracy_starting_position } # Preserve the earlier prototype's roster on existing saves.
+			var:ve_intrigue_conspiracy_starting_position ?= 2
+		}
+	}
+}
+
+ve_intrigue_conspiracy_pick_role_break = {
+	scope = character
+	is_shown = {
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			NOT = { has_variable = ve_intrigue_conspiracy_starting_position } # Preserve the earlier prototype's roster on existing saves.
+			var:ve_intrigue_conspiracy_starting_position ?= 2
+		}
+		NOT = { var:ve_intrigue_conspiracy_break ?= { is_alive = yes } }
+	}
+	is_valid = {
+		is_ai = no
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			NOT = { has_variable = ve_intrigue_conspiracy_starting_position } # Preserve the earlier prototype's roster on existing saves.
+			var:ve_intrigue_conspiracy_starting_position ?= 2
+		}
+		NOT = { var:ve_intrigue_conspiracy_break ?= { is_alive = yes } }
+	}
+	effect = {
+		set_variable = { name = ve_intrigue_conspiracy_requested_role value = 2 }
+		remove_variable = ve_intrigue_conspiracy_selected_candidate
+		clear_variable_list = ve_intrigue_conspiracy_candidates
+		every_courtier = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_imprisoned = no
+				NOT = { this = root }
+				save_temporary_scope_as = ve_intrigue_picker_scan_courtier
+				root = {
+					NOT = { var:ve_intrigue_conspiracy_ransom ?= { this = scope:ve_intrigue_picker_scan_courtier } }
+					NOT = { var:ve_intrigue_conspiracy_break ?= { this = scope:ve_intrigue_picker_scan_courtier } }
+					NOT = { var:ve_intrigue_conspiracy_siege ?= { this = scope:ve_intrigue_picker_scan_courtier } }
+				}
+			}
+			root = { add_to_variable_list = { name = ve_intrigue_conspiracy_candidates target = prev } }
+		}
+	}
+}
+
+ve_intrigue_conspiracy_show_role_siege = {
+	scope = character
+	is_shown = {
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			NOT = { has_variable = ve_intrigue_conspiracy_starting_position } # Preserve the earlier prototype's roster on existing saves.
+			var:ve_intrigue_conspiracy_starting_position ?= 3
+		}
+	}
+}
+
+ve_intrigue_conspiracy_pick_role_siege = {
+	scope = character
+	is_shown = {
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			NOT = { has_variable = ve_intrigue_conspiracy_starting_position } # Preserve the earlier prototype's roster on existing saves.
+			var:ve_intrigue_conspiracy_starting_position ?= 3
+		}
+		NOT = { var:ve_intrigue_conspiracy_siege ?= { is_alive = yes } }
+	}
+	is_valid = {
+		is_ai = no
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			NOT = { has_variable = ve_intrigue_conspiracy_starting_position } # Preserve the earlier prototype's roster on existing saves.
+			var:ve_intrigue_conspiracy_starting_position ?= 3
+		}
+		NOT = { var:ve_intrigue_conspiracy_siege ?= { is_alive = yes } }
+	}
+	effect = {
+		set_variable = { name = ve_intrigue_conspiracy_requested_role value = 3 }
+		remove_variable = ve_intrigue_conspiracy_selected_candidate
+		clear_variable_list = ve_intrigue_conspiracy_candidates
+		every_courtier = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_imprisoned = no
+				NOT = { this = root }
+				save_temporary_scope_as = ve_intrigue_picker_scan_courtier
+				root = {
+					NOT = { var:ve_intrigue_conspiracy_ransom ?= { this = scope:ve_intrigue_picker_scan_courtier } }
+					NOT = { var:ve_intrigue_conspiracy_break ?= { this = scope:ve_intrigue_picker_scan_courtier } }
+					NOT = { var:ve_intrigue_conspiracy_siege ?= { this = scope:ve_intrigue_picker_scan_courtier } }
+				}
+			}
+			root = { add_to_variable_list = { name = ve_intrigue_conspiracy_candidates target = prev } }
+		}
+	}
+}
+
+ve_intrigue_conspiracy_picker_clear = {
+	scope = character
+	effect = {
+		remove_variable = ve_intrigue_conspiracy_requested_role
+		remove_variable = ve_intrigue_conspiracy_selected_candidate
+		clear_variable_list = ve_intrigue_conspiracy_candidates
+	}
+}
+
+ve_intrigue_conspiracy_picker_role_ransom = {
+	scope = character
+	is_shown = { var:ve_intrigue_conspiracy_requested_role ?= 1 }
+}
+
+ve_intrigue_conspiracy_picker_role_break = {
+	scope = character
+	is_shown = { var:ve_intrigue_conspiracy_requested_role ?= 2 }
+}
+
+ve_intrigue_conspiracy_picker_role_siege = {
+	scope = character
+	is_shown = { var:ve_intrigue_conspiracy_requested_role ?= 3 }
+}
+
+ve_intrigue_conspiracy_picker_select = {
+	scope = character
+	saved_scopes = { candidate }
+	is_valid = {
+		is_ai = no
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			AND = {
+				var:ve_intrigue_conspiracy_requested_role ?= 1
+				OR = {
+					NOT = { has_variable = ve_intrigue_conspiracy_starting_position }
+					var:ve_intrigue_conspiracy_starting_position ?= 1
+				}
+				NOT = { var:ve_intrigue_conspiracy_ransom ?= { is_alive = yes } }
+			}
+			AND = {
+				var:ve_intrigue_conspiracy_requested_role ?= 2
+				OR = {
+					NOT = { has_variable = ve_intrigue_conspiracy_starting_position }
+					var:ve_intrigue_conspiracy_starting_position ?= 2
+				}
+				NOT = { var:ve_intrigue_conspiracy_break ?= { is_alive = yes } }
+			}
+			AND = {
+				var:ve_intrigue_conspiracy_requested_role ?= 3
+				OR = {
+					NOT = { has_variable = ve_intrigue_conspiracy_starting_position }
+					var:ve_intrigue_conspiracy_starting_position ?= 3
+				}
+				NOT = { var:ve_intrigue_conspiracy_siege ?= { is_alive = yes } }
+			}
+		}
+		scope:candidate ?= {
+			is_adult = yes
+			is_alive = yes
+			is_imprisoned = no
+			is_courtier_of = root
+			NOT = { this = root }
+		}
+		NOT = { var:ve_intrigue_conspiracy_ransom ?= { this = scope:candidate } }
+		NOT = { var:ve_intrigue_conspiracy_break ?= { this = scope:candidate } }
+		NOT = { var:ve_intrigue_conspiracy_siege ?= { this = scope:candidate } }
+	}
+	effect = { set_variable = { name = ve_intrigue_conspiracy_selected_candidate value = scope:candidate } }
+}
+
+ve_intrigue_conspiracy_picker_confirm = {
+	scope = character
+	is_valid = {
+		is_ai = no
+		has_variable = ve_intrigue_conspiracy_active
+		OR = {
+			AND = {
+				var:ve_intrigue_conspiracy_requested_role ?= 1
+				OR = {
+					NOT = { has_variable = ve_intrigue_conspiracy_starting_position }
+					var:ve_intrigue_conspiracy_starting_position ?= 1
+				}
+				NOT = { var:ve_intrigue_conspiracy_ransom ?= { is_alive = yes } }
+			}
+			AND = {
+				var:ve_intrigue_conspiracy_requested_role ?= 2
+				OR = {
+					NOT = { has_variable = ve_intrigue_conspiracy_starting_position }
+					var:ve_intrigue_conspiracy_starting_position ?= 2
+				}
+				NOT = { var:ve_intrigue_conspiracy_break ?= { is_alive = yes } }
+			}
+			AND = {
+				var:ve_intrigue_conspiracy_requested_role ?= 3
+				OR = {
+					NOT = { has_variable = ve_intrigue_conspiracy_starting_position }
+					var:ve_intrigue_conspiracy_starting_position ?= 3
+				}
+				NOT = { var:ve_intrigue_conspiracy_siege ?= { is_alive = yes } }
+			}
+		}
+		var:ve_intrigue_conspiracy_selected_candidate ?= {
+			is_adult = yes
+			is_alive = yes
+			is_imprisoned = no
+			is_courtier_of = root
+			NOT = { this = root }
+			save_temporary_scope_as = ve_intrigue_picker_selected_check
+		}
+		NOT = { var:ve_intrigue_conspiracy_ransom ?= { this = scope:ve_intrigue_picker_selected_check } }
+		NOT = { var:ve_intrigue_conspiracy_break ?= { this = scope:ve_intrigue_picker_selected_check } }
+		NOT = { var:ve_intrigue_conspiracy_siege ?= { this = scope:ve_intrigue_picker_selected_check } }
+	}
+	effect = {
+		if = {
+			limit = { var:ve_intrigue_conspiracy_requested_role ?= 1 }
+			set_variable = { name = ve_intrigue_conspiracy_ransom value = var:ve_intrigue_conspiracy_selected_candidate }
+		}
+		else_if = {
+			limit = { var:ve_intrigue_conspiracy_requested_role ?= 2 }
+			set_variable = { name = ve_intrigue_conspiracy_break value = var:ve_intrigue_conspiracy_selected_candidate }
+		}
+		else_if = {
+			limit = { var:ve_intrigue_conspiracy_requested_role ?= 3 }
+			set_variable = { name = ve_intrigue_conspiracy_siege value = var:ve_intrigue_conspiracy_selected_candidate }
+		}
+		remove_variable = ve_intrigue_conspiracy_requested_role
+		remove_variable = ve_intrigue_conspiracy_selected_candidate
+		clear_variable_list = ve_intrigue_conspiracy_candidates
+	}
+}

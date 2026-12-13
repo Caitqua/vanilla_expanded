@@ -1,0 +1,418 @@
+﻿# Head scope: register the named prisoner, or cancel if the objective is gone.
+vcce_refresh_free_prisoner_subject_effect = {
+	if = {
+		limit = {
+			has_variable = vcce_conspiracy_active
+			var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+			NOT = { has_character_flag = vcce_resolving_prison_break }
+		}
+		if = {
+			limit = { var:vcce_conspiracy_prisoner ?= { is_alive = yes is_imprisoned = yes } }
+			save_temporary_scope_as = vcce_subject_head
+			if = {
+				limit = { NOT = { is_target_in_global_variable_list = { name = vcce_active_conspiracy_heads target = scope:vcce_subject_head } } }
+				add_to_global_variable_list = { name = vcce_active_conspiracy_heads target = scope:vcce_subject_head }
+			}
+			if = {
+				limit = { exists = var:vcce_conspiracy_prisoner.imprisoner }
+				set_variable = { name = vcce_rescue_captor value = var:vcce_conspiracy_prisoner.imprisoner }
+			}
+			var:vcce_conspiracy_prisoner = {
+				if = {
+					limit = {
+						NOT = { is_target_in_variable_list = { name = vcce_prisoner_conspiracy_heads target = scope:vcce_subject_head } }
+					}
+					add_to_variable_list = { name = vcce_prisoner_conspiracy_heads target = scope:vcce_subject_head }
+				}
+			}
+		}
+		else = { vcce_cancel_unavailable_free_prisoner_effect = yes }
+	}
+}
+
+# Prisoner scope: snapshot the list because clearing a conspiracy removes its entry.
+vcce_on_free_prisoner_subject_unavailable_effect = {
+	save_temporary_scope_as = vcce_unavailable_subject
+	every_in_list = {
+		variable = vcce_prisoner_conspiracy_heads
+		add_to_list = vcce_subject_affected_heads
+	}
+	every_in_list = {
+		list = vcce_subject_affected_heads
+		limit = {
+			has_variable = vcce_conspiracy_active
+			var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+			var:vcce_conspiracy_prisoner ?= scope:vcce_unavailable_subject
+			NOT = { has_character_flag = vcce_resolving_prison_break }
+		}
+		# The release hook preserves the final jailor after imprisonment ends.
+		if = {
+			limit = { exists = scope:imprisoner NOT = { exists = scope:vcce_free_prisoner_death_notice } }
+			set_variable = { name = vcce_rescue_captor value = scope:imprisoner }
+		}
+		vcce_cancel_unavailable_free_prisoner_effect = yes
+	}
+}
+
+vcce_cancel_unavailable_free_prisoner_effect = {
+	if = {
+		limit = { exists = var:vcce_conspiracy_prisoner }
+		if = {
+			limit = {
+				OR = {
+					exists = scope:vcce_free_prisoner_death_notice
+					var:vcce_conspiracy_prisoner = { is_alive = no }
+				}
+			}
+			if = {
+				limit = {
+					var:vcce_conspiracy_prisoner = {
+						OR = {
+							death_reason = death_execution
+							death_reason = death_execution_blood_eagle
+							death_reason = death_execution_blot
+							death_reason = death_hostage_execution
+							death_reason = death_botched_decapitation
+							death_reason = death_decapitated
+							death_reason = death_crucified
+							death_reason = death_burned_witch
+							death_reason = death_ritually_hung
+							death_reason = death_ritually_eaten
+							death_reason = death_ritually_hung_then_eaten
+							death_reason = death_sacrificed_to_gods
+							death_reason = death_eaten
+							death_reason = death_kennel
+						}
+					}
+				}
+				vcce_notify_rescue_result = { RESULT = vcce_rescue_executed }
+			}
+			else = { vcce_notify_rescue_result = { RESULT = vcce_free_prisoner_cancelled_dead } }
+		}
+		else = { vcce_notify_rescue_result = { RESULT = vcce_free_prisoner_cancelled_released } }
+	}
+	else = { vcce_notify_rescue_result = { RESULT = vcce_free_prisoner_cancelled_missing } }
+	vcce_clear_conspiracy_effect = yes
+}
+
+# Character scope: detach before ending so invalidation cannot resolve the wrong conspiracy.
+vcce_abort_prison_break_effect = {
+	if = {
+		limit = { exists = var:vcce_prison_break_scheme }
+		var:vcce_prison_break_scheme = { save_scope_as = vcce_break_to_end }
+		remove_variable = vcce_prison_break_scheme
+		scope:vcce_break_to_end = { end_scheme = yes }
+	}
+	else_if = {
+		limit = { has_variable = vcce_prison_break_scheme }
+		remove_variable = vcce_prison_break_scheme
+	}
+}
+
+# Scheme scope: a released or dead prisoner closes the conspiracy. A changed jailor
+# or a lost insider ends this attempt but leaves the player free to regroup.
+vcce_interrupt_prison_break_effect = {
+	save_scope_as = vcce_break_scheme
+	if = {
+		limit = { var:vcce_break_head ?= { var:vcce_prison_break_scheme ?= scope:vcce_break_scheme } }
+		if = {
+			limit = { var:vcce_break_prisoner ?= { is_alive = yes is_imprisoned = yes } }
+			var:vcce_break_head = {
+				remove_variable = vcce_prison_break_scheme
+				if = {
+					limit = { has_variable = vcce_ai_rescue }
+					vcce_notify_rescue_result = { RESULT = vcce_rescue_interrupted }
+					vcce_clear_conspiracy_effect = yes
+				}
+				else = { vcce_notify_rescue_result = { RESULT = vcce_rescue_interrupted } }
+			}
+		}
+		else = {
+			var:vcce_break_head = {
+				remove_variable = vcce_prison_break_scheme
+				vcce_cancel_unavailable_free_prisoner_effect = yes
+			}
+		}
+	}
+	end_scheme = yes
+}
+
+vcce_resolve_prison_break_effect = {
+	if = {
+		limit = { vcce_prison_break_can_continue = yes }
+		# Standalone attempts have no conspiracy or roster to clear.
+		if = {
+			limit = { has_variable = vcce_break_standalone }
+			var:vcce_break_prisoner = { save_scope_as = vcce_break_prisoner }
+			scheme_owner = { save_scope_as = vcce_personal_rescuer }
+			random = {
+				chance = scheme_success_chance
+				scope:vcce_break_prisoner = { release_from_prison = yes }
+			}
+			if = {
+				limit = { scope:vcce_break_prisoner = { is_imprisoned = yes } }
+				scheme_owner = { send_interface_message = { title = vcce_prison_break_failed } }
+			}
+			else = {
+				scope:vcce_break_prisoner = {
+					add_opinion = { target = scope:vcce_personal_rescuer modifier = vcce_rescued_from_prison_opinion }
+				}
+				scope:vcce_personal_rescuer = { send_interface_message = { title = vcce_prison_break_succeeded } }
+			}
+			end_scheme = yes
+		}
+		else = {
+			var:vcce_break_head = { save_scope_as = vcce_break_head }
+			var:vcce_break_prisoner = { save_scope_as = vcce_break_prisoner }
+			# This rescue resolves normally; the release hook can still cancel other heads' goals.
+			scope:vcce_break_head = {
+				remove_variable = vcce_prison_break_scheme
+				set_variable = { name = vcce_rescue_captor value = scope:vcce_break_prisoner.imprisoner }
+				add_character_flag = vcce_resolving_prison_break
+			}
+			random = {
+				chance = scheme_success_chance
+				scope:vcce_break_prisoner = { release_from_prison = yes }
+			}
+			# Use the actual prison state to distinguish the result.
+			if = {
+				limit = { scope:vcce_break_prisoner = { is_imprisoned = yes } }
+				scope:vcce_break_head = { vcce_notify_rescue_result = { RESULT = vcce_rescue_failed } }
+			}
+			else = {
+				scope:vcce_break_prisoner = {
+					add_opinion = { target = scope:vcce_break_head modifier = vcce_rescued_from_prison_opinion }
+				}
+				scope:vcce_break_head = { vcce_notify_rescue_result = { RESULT = vcce_rescue_succeeded } }
+			}
+			scope:vcce_break_head = { vcce_clear_conspiracy_effect = yes }
+			end_scheme = yes
+		}
+	}
+	else = { vcce_interrupt_prison_break_effect = yes }
+}
+
+vcce_clear_conspiracy_effect = {
+	if = { limit = { has_variable = vcce_rescue_captor } remove_variable = vcce_rescue_captor }
+	if = { limit = { has_variable = vcce_ai_rescue } remove_variable = vcce_ai_rescue }
+	vcce_abort_prison_break_effect = yes
+	if = {
+		limit = { has_variable = vcce_free_prisoner_war }
+		remove_variable = vcce_free_prisoner_war
+	}
+	if = {
+		limit = { has_variable = vcce_conspiracy_ally }
+		remove_variable = vcce_conspiracy_ally
+	}
+	if = {
+		limit = { has_character_flag = vcce_resolving_prison_break }
+		remove_character_flag = vcce_resolving_prison_break
+	}
+	save_temporary_scope_as = vcce_cleanup_head
+	if = {
+		limit = { is_target_in_global_variable_list = { name = vcce_active_conspiracy_heads target = scope:vcce_cleanup_head } }
+		remove_list_global_variable = { name = vcce_active_conspiracy_heads target = scope:vcce_cleanup_head }
+	}
+	var:vcce_conspiracy_prisoner ?= {
+		if = {
+			limit = { is_target_in_variable_list = { name = vcce_prisoner_conspiracy_heads target = scope:vcce_cleanup_head } }
+			remove_list_variable = { name = vcce_prisoner_conspiracy_heads target = scope:vcce_cleanup_head }
+		}
+	}
+	remove_variable = vcce_conspiracy_active
+	vcce_clear_support_recruitment_effect = yes
+	if = {
+		limit = { has_variable_list = vcce_recruit_helpers_assigned }
+		clear_variable_list = vcce_recruit_helpers_assigned
+	}
+	if = {
+		limit = { has_variable_list = vcce_leverage_hooks_assigned }
+		clear_variable_list = vcce_leverage_hooks_assigned
+	}
+	if = {
+		limit = { has_variable_list = vcce_recruit_picker_display }
+		clear_variable_list = vcce_recruit_picker_display
+	}
+	if = {
+		limit = { has_variable = vcce_picker_sort }
+		remove_variable = vcce_picker_sort
+	}
+	if = {
+		limit = { has_character_flag = vcce_picker_display_ready }
+		remove_character_flag = vcce_picker_display_ready
+	}
+	if = {
+		limit = { has_character_flag = vcce_picker_reverse_sort }
+		remove_character_flag = vcce_picker_reverse_sort
+	}
+	if = {
+		limit = { has_character_flag = vcce_picker_filter_willing }
+		remove_character_flag = vcce_picker_filter_willing
+	}
+	if = {
+		limit = { has_character_flag = vcce_picker_filter_hook }
+		remove_character_flag = vcce_picker_filter_hook
+	}
+	if = {
+		limit = { has_variable = vcce_conspiracy_siege_member }
+		remove_variable = vcce_conspiracy_siege_member
+	}
+	if = {
+		limit = { has_character_flag = vcce_recruiting_conspiracy_siege }
+		remove_character_flag = vcce_recruiting_conspiracy_siege
+	}
+	if = {
+		limit = { has_variable_list = vcce_conspiracy_roster_display }
+		clear_variable_list = vcce_conspiracy_roster_display
+	}
+	if = {
+		limit = { has_variable = vcce_conspiracy_general }
+		remove_variable = vcce_conspiracy_general
+	}
+	if = {
+		limit = { has_character_flag = vcce_recruiting_conspiracy_general }
+		remove_character_flag = vcce_recruiting_conspiracy_general
+	}
+	if = {
+		limit = { has_variable = vcce_conspiracy_route }
+		remove_variable = vcce_conspiracy_route
+	}
+	if = {
+		limit = { has_variable_list = vcce_conspiracy_recruit_candidates }
+		clear_variable_list = vcce_conspiracy_recruit_candidates
+	}
+	if = {
+		limit = { has_variable_list = vcce_active_co_conspirators }
+		clear_variable_list = vcce_active_co_conspirators
+	}
+	if = {
+		limit = { has_variable = vcce_conspiracy_goal_type }
+		remove_variable = vcce_conspiracy_goal_type
+	}
+	if = {
+		limit = { has_variable = vcce_conspiracy_prisoner }
+		remove_variable = vcce_conspiracy_prisoner
+	}
+	if = {
+		limit = { has_character_flag = vcce_conspiracy_prisoner_picker_pending }
+		remove_character_flag = vcce_conspiracy_prisoner_picker_pending
+	}
+}
+
+# CB scope. Never clear the tracking of a different war.
+vcce_detach_free_prisoner_war_effect = {
+	scope:attacker ?= {
+		if = {
+			limit = { var:vcce_free_prisoner_war ?= scope:war }
+			remove_variable = vcce_free_prisoner_war
+			if = {
+				limit = { has_variable = vcce_conspiracy_ally }
+				remove_variable = vcce_conspiracy_ally
+			}
+		}
+	}
+}
+
+# Head scope. Only attach the Ally to this rescue war, not to any other war.
+vcce_join_free_prisoner_war_with_recruited_ally_effect = {
+	if = {
+		limit = {
+			exists = var:vcce_free_prisoner_war
+			var:vcce_free_prisoner_war.primary_defender ?= var:vcce_conspiracy_prisoner.imprisoner
+			var:vcce_conspiracy_ally ?= {
+				vcce_free_prisoner_ally_can_fight = { ENEMY = prev.var:vcce_free_prisoner_war.primary_defender }
+				NOT = { is_at_war_with = prev }
+				NOR = {
+					is_attacker_in_war = prev.var:vcce_free_prisoner_war
+					is_defender_in_war = prev.var:vcce_free_prisoner_war
+				}
+			}
+		}
+		var:vcce_conspiracy_ally = { save_temporary_scope_as = vcce_ally_entering_rescue_war }
+		var:vcce_free_prisoner_war = { add_attacker = scope:vcce_ally_entering_rescue_war }
+	}
+}
+
+vcce_start_inside_break_effect = {
+	save_scope_as = vcce_break_head
+	var:vcce_conspiracy_prisoner = { save_scope_as = vcce_break_prisoner }
+	scope:vcce_break_prisoner.imprisoner = { save_scope_as = vcce_break_jailor }
+	scope:vcce_support_actor = {
+		start_scheme = {
+			type = vcce_prison_break_scheme
+			target_character = scope:vcce_break_jailor
+			save_scope_as = vcce_break_scheme
+		}
+	}
+	if = {
+		limit = { exists = scope:vcce_break_scheme }
+		set_variable = { name = vcce_prison_break_scheme value = scope:vcce_break_scheme }
+		scope:vcce_break_scheme = {
+			set_variable = { name = vcce_break_head value = scope:vcce_break_head }
+			set_variable = { name = vcce_break_prisoner value = scope:vcce_break_prisoner }
+		}
+	}
+}
+
+vcce_found_prison_break_effect = {
+	set_variable = { name = vcce_conspiracy_prisoner value = scope:vcce_conspiracy_prisoner }
+	set_variable = { name = vcce_conspiracy_goal_type value = flag:vcce_goal_free_prisoner }
+	set_variable = { name = vcce_conspiracy_route value = flag:vcce_route_prison_break }
+	set_variable = vcce_conspiracy_active
+	vcce_refresh_free_prisoner_subject_effect = yes
+	vcce_refresh_conspiracy_roster_display_effect = yes
+}
+
+
+# Head scope. Evaluate each player once even when they hold several roles.
+vcce_notify_rescue_result = {
+	save_scope_as = vcce_result_head
+	if = {
+		limit = { exists = var:vcce_conspiracy_prisoner.imprisoner }
+		set_variable = { name = vcce_rescue_captor value = var:vcce_conspiracy_prisoner.imprisoner }
+	}
+	if = {
+		limit = { exists = var:vcce_conspiracy_prisoner }
+		var:vcce_conspiracy_prisoner = {
+			save_scope_as = vcce_closed_prisoner
+		}
+	}
+	every_player = {
+		limit = {
+			is_alive = yes
+			OR = {
+				this = scope:vcce_result_head
+				AND = {
+					exists = scope:vcce_closed_prisoner
+					this = scope:vcce_closed_prisoner
+					NOT = { exists = scope:vcce_free_prisoner_death_notice }
+				}
+				scope:vcce_result_head = {
+					OR = {
+						vcce_conspiracy_member_already_counted = { CHARACTER = prev }
+						var:vcce_rescue_captor ?= prev
+					}
+				}
+			}
+		}
+		# Report through the recipient's court without revealing the plot leader.
+		if = {
+			limit = { exists = cp:councillor_spymaster }
+			cp:councillor_spymaster = { save_scope_as = vcce_letter_sender }
+		}
+		else_if = {
+			limit = { exists = cp:councillor_chancellor }
+			cp:councillor_chancellor = { save_scope_as = vcce_letter_sender }
+		}
+		else_if = {
+			limit = { any_courtier = { is_adult = yes is_imprisoned = no } }
+			random_courtier = {
+				limit = { is_adult = yes is_imprisoned = no }
+				save_scope_as = vcce_letter_sender
+			}
+		}
+		else = { save_scope_as = vcce_letter_sender }
+		save_scope_value_as = { name = vcce_letter_outcome value = flag:$RESULT$ }
+		trigger_event = vcce_outcome.0001
+	}
+}

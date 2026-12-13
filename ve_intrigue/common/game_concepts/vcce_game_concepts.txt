@@ -1,0 +1,15 @@
+﻿vcce_conspiracy_head = {
+	texture = "gfx/interface/icons/icon_scheme.dds"
+}
+
+vcce_conspiracy_target = {
+	texture = "gfx/interface/icons/icon_scheme.dds"
+}
+
+vcce_conspiracy_goal = {
+	texture = "gfx/interface/icons/icon_scheme.dds"
+}
+
+vcce_co_conspirators = {
+	texture = "gfx/interface/icons/icon_scheme.dds"
+}

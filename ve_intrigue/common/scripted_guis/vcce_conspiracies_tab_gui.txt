@@ -1,0 +1,570 @@
+﻿vcce_conspiracies_tab_has_active = {
+	scope = character
+	is_shown = {
+		has_variable = vcce_conspiracy_active
+	}
+}
+
+vcce_conspiracy_prisoner_picker_pending = {
+	scope = character
+	is_shown = { has_character_flag = vcce_conspiracy_prisoner_picker_pending }
+	is_valid = { has_character_flag = vcce_conspiracy_prisoner_picker_pending }
+	effect = { remove_character_flag = vcce_conspiracy_prisoner_picker_pending }
+}
+
+vcce_build_conspiracy_recruit_candidates = {
+	scope = character
+
+	is_valid = {
+		has_variable = vcce_conspiracy_active
+		vcce_conspiracy_roster_has_room = yes
+	}
+
+	effect = {
+		vcce_clear_support_recruitment_effect = yes
+		if = {
+			limit = { has_character_flag = vcce_recruiting_conspiracy_siege }
+			remove_character_flag = vcce_recruiting_conspiracy_siege
+		}
+		if = {
+			limit = { has_character_flag = vcce_recruiting_conspiracy_general }
+			remove_character_flag = vcce_recruiting_conspiracy_general
+		}
+		if = {
+			limit = { has_variable_list = vcce_conspiracy_recruit_candidates }
+			clear_variable_list = vcce_conspiracy_recruit_candidates
+		}
+		every_courtier = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_imprisoned = no
+				this != root
+				root = {
+					NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = prev } }
+					NOT = { is_target_in_variable_list = { name = vcce_conspiracy_recruit_candidates target = prev } }
+					trigger_if = {
+						limit = { has_variable = vcce_conspiracy_general }
+						var:vcce_conspiracy_general != prev
+					}
+					trigger_if = {
+						limit = { has_variable = vcce_conspiracy_prisoner }
+						var:vcce_conspiracy_prisoner != prev
+					}
+				}
+			}
+			root = { add_to_variable_list = { name = vcce_conspiracy_recruit_candidates target = prev } }
+		}
+		every_vassal = {
+			limit = {
+				is_alive = yes
+				is_adult = yes
+				is_imprisoned = no
+				this != root
+				root = {
+					NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = prev } }
+					NOT = { is_target_in_variable_list = { name = vcce_conspiracy_recruit_candidates target = prev } }
+					trigger_if = {
+						limit = { has_variable = vcce_conspiracy_general }
+						var:vcce_conspiracy_general != prev
+					}
+					trigger_if = {
+						limit = { has_variable = vcce_conspiracy_prisoner }
+						var:vcce_conspiracy_prisoner != prev
+					}
+				}
+			}
+			root = { add_to_variable_list = { name = vcce_conspiracy_recruit_candidates target = prev } }
+		}
+	}
+}
+
+vcce_conspiracy_invite_completed = {
+	scope = character
+	is_shown = { has_character_flag = vcce_conspiracy_invite_completed }
+	effect = { remove_character_flag = vcce_conspiracy_invite_completed }
+}
+
+vcce_conspiracy_route_prison_break = {
+	scope = character
+	is_shown = {
+		has_variable = vcce_conspiracy_goal_type
+		var:vcce_conspiracy_goal_type = flag:vcce_goal_free_prisoner
+		has_variable = vcce_conspiracy_route
+		var:vcce_conspiracy_route = flag:vcce_route_prison_break
+	}
+}
+
+vcce_conspiracy_route_siege = {
+	scope = character
+	is_shown = {
+		has_variable = vcce_conspiracy_goal_type
+		var:vcce_conspiracy_goal_type = flag:vcce_goal_free_prisoner
+		has_variable = vcce_conspiracy_route
+		var:vcce_conspiracy_route = flag:vcce_route_siege
+	}
+}
+
+vcce_build_conspiracy_general_candidates = {
+	scope = character
+
+	is_valid = {
+		has_variable = vcce_conspiracy_active
+		has_variable = vcce_conspiracy_route
+		var:vcce_conspiracy_route = flag:vcce_route_siege
+		NAND = { has_variable = vcce_conspiracy_general var:vcce_conspiracy_general = { is_alive = yes } }
+	}
+
+	effect = {
+		vcce_clear_support_recruitment_effect = yes
+		if = {
+			limit = { has_character_flag = vcce_recruiting_conspiracy_siege }
+			remove_character_flag = vcce_recruiting_conspiracy_siege
+		}
+		if = {
+			limit = { has_variable_list = vcce_conspiracy_recruit_candidates }
+			clear_variable_list = vcce_conspiracy_recruit_candidates
+		}
+		add_character_flag = vcce_recruiting_conspiracy_general
+		# Search only when the player opens this picker, never on an AI pulse.
+		every_living_character = {
+			limit = {
+				root = {
+					OR = {
+						vcce_conspiracy_roster_has_room = yes
+						vcce_conspiracy_member_already_counted = { CHARACTER = prev }
+					}
+				}
+				vcce_can_recruit_conspiracy_general = yes
+			}
+			root = { add_to_variable_list = { name = vcce_conspiracy_recruit_candidates target = prev } }
+		}
+	}
+}
+
+vcce_conspiracy_general_legacy = {
+	scope = character
+	is_shown = {
+		has_variable = vcce_conspiracy_active
+		has_variable = vcce_conspiracy_general
+		var:vcce_conspiracy_general = { is_alive = yes }
+		NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = var:vcce_conspiracy_general } }
+	}
+}
+
+vcce_open_fire_co_conspirator = {
+	scope = character
+	saved_scopes = { vcce_fire_candidate }
+	is_valid = {
+		has_variable = vcce_conspiracy_active
+		exists = scope:vcce_fire_candidate
+		OR = {
+			is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_fire_candidate }
+			AND = {
+				has_variable = vcce_conspiracy_general
+				var:vcce_conspiracy_general = scope:vcce_fire_candidate
+			}
+		}
+	}
+	effect = {
+		if = {
+			limit = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_fire_candidate } }
+			remove_list_variable = { name = vcce_active_co_conspirators target = scope:vcce_fire_candidate }
+		}
+		if = {
+			limit = { is_target_in_variable_list = { name = vcce_recruit_helpers_assigned target = scope:vcce_fire_candidate } }
+			remove_list_variable = { name = vcce_recruit_helpers_assigned target = scope:vcce_fire_candidate }
+		}
+		if = {
+			limit = { is_target_in_variable_list = { name = vcce_leverage_hooks_assigned target = scope:vcce_fire_candidate } }
+			remove_list_variable = { name = vcce_leverage_hooks_assigned target = scope:vcce_fire_candidate }
+		}
+		if = {
+			limit = {
+				has_variable = vcce_conspiracy_general
+				var:vcce_conspiracy_general = scope:vcce_fire_candidate
+			}
+			remove_variable = vcce_conspiracy_general
+		}
+		if = {
+			limit = {
+				has_variable = vcce_conspiracy_siege_member
+				var:vcce_conspiracy_siege_member = scope:vcce_fire_candidate
+			}
+			vcce_abort_prison_break_effect = yes
+			remove_variable = vcce_conspiracy_siege_member
+		}
+		vcce_refresh_conspiracy_roster_display_effect = yes
+	}
+}
+
+vcce_refresh_conspiracy_roster_display = {
+	scope = character
+	is_valid = { has_variable = vcce_conspiracy_active }
+	effect = {
+		vcce_refresh_free_prisoner_subject_effect = yes
+		if = {
+			limit = { has_variable = vcce_conspiracy_active }
+			vcce_refresh_conspiracy_roster_display_effect = yes
+		}
+	}
+}
+
+vcce_build_conspiracy_siege_candidates = {
+	scope = character
+
+	is_valid = {
+		vcce_conspiracy_roster_has_room = yes
+		has_variable = vcce_conspiracy_active
+		has_variable = vcce_conspiracy_route
+		var:vcce_conspiracy_route = flag:vcce_route_prison_break
+		NAND = { has_variable = vcce_conspiracy_siege_member var:vcce_conspiracy_siege_member = { is_alive = yes } }
+	}
+
+	effect = {
+		vcce_clear_support_recruitment_effect = yes
+		vcce_build_inside_candidate_list_effect = yes
+	}
+}
+
+vcce_recruit_supporters = {
+	scope = character
+	saved_scopes = { vcce_support_actor }
+	is_valid = {
+		vcce_conspiracy_roster_has_room = yes
+		has_variable = vcce_conspiracy_active
+		has_variable = vcce_conspiracy_route
+		var:vcce_conspiracy_route = flag:vcce_route_prison_break
+		NAND = { has_variable = vcce_conspiracy_siege_member var:vcce_conspiracy_siege_member = { is_alive = yes } }
+		exists = scope:vcce_support_actor
+		is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_support_actor }
+		scope:vcce_support_actor = { is_alive = yes is_imprisoned = no }
+		NAND = { has_variable = vcce_conspiracy_general var:vcce_conspiracy_general = scope:vcce_support_actor }
+		has_variable = vcce_conspiracy_prisoner
+		var:vcce_conspiracy_prisoner = { is_imprisoned = yes exists = imprisoner }
+	}
+	effect = {
+		vcce_clear_support_recruitment_effect = yes
+		set_variable = { name = vcce_support_recruiter value = scope:vcce_support_actor }
+		vcce_build_inside_candidate_list_effect = yes
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_call_in_favors = {
+	scope = character
+	saved_scopes = { vcce_support_actor }
+	is_valid = {
+		vcce_conspiracy_roster_has_room = yes
+		has_variable = vcce_conspiracy_active
+		has_variable = vcce_conspiracy_route
+		var:vcce_conspiracy_route = flag:vcce_route_prison_break
+		NAND = { has_variable = vcce_conspiracy_siege_member var:vcce_conspiracy_siege_member = { is_alive = yes } }
+		exists = scope:vcce_support_actor
+		is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_support_actor }
+		scope:vcce_support_actor = { is_alive = yes is_imprisoned = no }
+		NAND = { has_variable = vcce_conspiracy_general var:vcce_conspiracy_general = scope:vcce_support_actor }
+		has_variable = vcce_conspiracy_prisoner
+		var:vcce_conspiracy_prisoner = {
+			is_imprisoned = yes
+			exists = imprisoner
+		}
+		var:vcce_conspiracy_prisoner.imprisoner = {
+			OR = {
+				any_courtier_or_guest = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+					this != root
+					is_courtier_of = prev
+					scope:vcce_support_actor = { has_usable_hook = prev }
+					root = {
+						NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = prev } }
+						NAND = { has_variable = vcce_conspiracy_general var:vcce_conspiracy_general = prev }
+					}
+				}
+				any_courtier_away = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+					this != root
+					is_courtier_of = prev
+					scope:vcce_support_actor = { has_usable_hook = prev }
+					root = {
+						NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = prev } }
+						NAND = { has_variable = vcce_conspiracy_general var:vcce_conspiracy_general = prev }
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		vcce_clear_support_recruitment_effect = yes
+		set_variable = { name = vcce_support_recruiter value = scope:vcce_support_actor }
+		add_character_flag = vcce_support_use_hook
+		vcce_build_inside_candidate_list_effect = yes
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_picker_initialize = {
+	scope = character
+	is_valid = { has_variable = vcce_conspiracy_active }
+	effect = {
+		set_variable = { name = vcce_picker_sort value = flag:vcce_picker_sort_contribution }
+		if = {
+			limit = { has_character_flag = vcce_picker_reverse_sort }
+			remove_character_flag = vcce_picker_reverse_sort
+		}
+		if = {
+			limit = { has_character_flag = vcce_picker_filter_willing }
+			remove_character_flag = vcce_picker_filter_willing
+		}
+		if = {
+			limit = { has_character_flag = vcce_picker_filter_hook }
+			remove_character_flag = vcce_picker_filter_hook
+		}
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_picker_for_general = {
+	scope = character
+	is_shown = { has_character_flag = vcce_recruiting_conspiracy_general }
+}
+
+vcce_picker_display_ready = {
+	scope = character
+	is_shown = { has_character_flag = vcce_picker_display_ready }
+}
+
+vcce_picker_sort_contribution = {
+	scope = character
+	is_shown = { has_variable = vcce_picker_sort var:vcce_picker_sort = flag:vcce_picker_sort_contribution }
+	is_valid = { has_variable = vcce_conspiracy_active }
+	effect = {
+		set_variable = { name = vcce_picker_sort value = flag:vcce_picker_sort_contribution }
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_picker_sort_acceptance = {
+	scope = character
+	is_shown = { has_variable = vcce_picker_sort var:vcce_picker_sort = flag:vcce_picker_sort_acceptance }
+	is_valid = { has_variable = vcce_conspiracy_active }
+	effect = {
+		set_variable = { name = vcce_picker_sort value = flag:vcce_picker_sort_acceptance }
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_picker_sort_opinion = {
+	scope = character
+	is_shown = { has_variable = vcce_picker_sort var:vcce_picker_sort = flag:vcce_picker_sort_opinion }
+	is_valid = { has_variable = vcce_conspiracy_active }
+	effect = {
+		set_variable = { name = vcce_picker_sort value = flag:vcce_picker_sort_opinion }
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_picker_reverse_sort = {
+	scope = character
+	is_shown = { has_character_flag = vcce_picker_reverse_sort }
+	is_valid = { has_variable = vcce_conspiracy_active }
+	effect = {
+		if = {
+			limit = { has_character_flag = vcce_picker_reverse_sort }
+			remove_character_flag = vcce_picker_reverse_sort
+		}
+		else = { add_character_flag = vcce_picker_reverse_sort }
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_picker_filter_willing = {
+	scope = character
+	is_shown = { has_character_flag = vcce_picker_filter_willing }
+	is_valid = { has_variable = vcce_conspiracy_active }
+	effect = {
+		if = {
+			limit = { has_character_flag = vcce_picker_filter_willing }
+			remove_character_flag = vcce_picker_filter_willing
+		}
+		else = { add_character_flag = vcce_picker_filter_willing }
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_picker_filter_hook = {
+	scope = character
+	is_shown = { has_character_flag = vcce_picker_filter_hook }
+	is_valid = { has_variable = vcce_conspiracy_active }
+	effect = {
+		if = {
+			limit = { has_character_flag = vcce_picker_filter_hook }
+			remove_character_flag = vcce_picker_filter_hook
+		}
+		else = { add_character_flag = vcce_picker_filter_hook }
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_picker_candidate_has_usable_hook = {
+	scope = character
+	saved_scopes = { vcce_recruit_candidate }
+	is_shown = {
+		exists = scope:vcce_recruit_candidate
+		trigger_if = {
+			limit = { has_character_flag = vcce_support_use_hook }
+			has_variable = vcce_support_recruiter
+			var:vcce_support_recruiter ?= {
+				is_alive = yes
+				has_usable_hook = scope:vcce_recruit_candidate
+			}
+		}
+		trigger_else = {
+			has_usable_hook = scope:vcce_recruit_candidate
+		}
+	}
+}
+
+vcce_picker_sort_rank = {
+	scope = character
+	is_shown = { has_variable = vcce_picker_sort var:vcce_picker_sort = flag:vcce_picker_sort_rank }
+	is_valid = { has_variable = vcce_conspiracy_active }
+	effect = {
+		set_variable = { name = vcce_picker_sort value = flag:vcce_picker_sort_rank }
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_recruit_helpers = {
+	scope = character
+	saved_scopes = { vcce_support_actor }
+
+	is_shown = {
+		exists = scope:vcce_support_actor
+		is_target_in_variable_list = { name = vcce_recruit_helpers_assigned target = scope:vcce_support_actor }
+	}
+
+	is_valid = {
+		has_variable = vcce_conspiracy_active
+		has_variable = vcce_conspiracy_goal_type
+		var:vcce_conspiracy_goal_type = flag:vcce_goal_free_prisoner
+		var:vcce_conspiracy_prisoner ?= { is_imprisoned = yes }
+		exists = scope:vcce_support_actor
+		is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_support_actor }
+		scope:vcce_support_actor = { is_alive = yes is_imprisoned = no }
+		NOT = { var:vcce_conspiracy_general ?= scope:vcce_support_actor }
+		NOT = { var:vcce_conspiracy_siege_member ?= scope:vcce_support_actor }
+	}
+
+	effect = {
+		if = {
+			limit = { is_target_in_variable_list = { name = vcce_recruit_helpers_assigned target = scope:vcce_support_actor } }
+			remove_list_variable = { name = vcce_recruit_helpers_assigned target = scope:vcce_support_actor }
+		}
+		else = {
+			add_to_variable_list = { name = vcce_recruit_helpers_assigned target = scope:vcce_support_actor }
+		}
+		vcce_refresh_recruit_picker_display_effect = yes
+	}
+}
+
+vcce_leverage_hooks = {
+	scope = character
+	saved_scopes = { vcce_support_actor }
+
+	is_shown = {
+		exists = scope:vcce_support_actor
+		is_target_in_variable_list = { name = vcce_leverage_hooks_assigned target = scope:vcce_support_actor }
+	}
+
+	is_valid = {
+		has_variable = vcce_conspiracy_active
+		var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+		exists = scope:vcce_support_actor
+		is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_support_actor }
+		scope:vcce_support_actor = { is_alive = yes is_imprisoned = no }
+		NOT = { var:vcce_conspiracy_general ?= scope:vcce_support_actor }
+		NOT = { var:vcce_conspiracy_siege_member ?= scope:vcce_support_actor }
+		var:vcce_conspiracy_prisoner ?= {
+			is_imprisoned = yes
+			imprisoner ?= {
+				OR = {
+					scope:vcce_support_actor = { has_usable_hook = prev }
+					any_courtier = {
+						is_alive = yes
+						scope:vcce_support_actor = { has_usable_hook = prev }
+					}
+					any_courtier_away = {
+						is_alive = yes
+						scope:vcce_support_actor = { has_usable_hook = prev }
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { is_target_in_variable_list = { name = vcce_leverage_hooks_assigned target = scope:vcce_support_actor } }
+			remove_list_variable = { name = vcce_leverage_hooks_assigned target = scope:vcce_support_actor }
+		}
+		else = {
+			add_to_variable_list = { name = vcce_leverage_hooks_assigned target = scope:vcce_support_actor }
+		}
+	}
+}
+
+vcce_launch_prison_break = {
+	scope = character
+	saved_scopes = { vcce_support_actor }
+
+	is_shown = {
+		has_variable = vcce_conspiracy_active
+		var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+		var:vcce_conspiracy_route ?= flag:vcce_route_prison_break
+		exists = scope:vcce_support_actor
+		var:vcce_conspiracy_siege_member ?= scope:vcce_support_actor
+	}
+
+	is_valid = {
+		has_variable = vcce_conspiracy_active
+		var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+		var:vcce_conspiracy_route ?= flag:vcce_route_prison_break
+		exists = scope:vcce_support_actor
+		var:vcce_conspiracy_siege_member ?= scope:vcce_support_actor
+		trigger_if = {
+			limit = { NOT = { exists = var:vcce_prison_break_scheme } }
+			scope:vcce_support_actor = { is_alive = yes is_adult = yes is_imprisoned = no is_incapable = no }
+			var:vcce_conspiracy_prisoner ?= {
+				is_alive = yes
+				is_imprisoned = yes
+				imprisoner ?= {
+					is_alive = yes
+					scope:vcce_support_actor = {
+						is_courtier_of = prev
+						NOT = { is_scheming_against = { target = prev type = vcce_prison_break_scheme } }
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = var:vcce_prison_break_scheme }
+			vcce_abort_prison_break_effect = yes
+		}
+		else = {
+			vcce_start_inside_break_effect = yes
+		}
+	}
+}
+
+vcce_prison_break_underway = {
+	scope = character
+	is_shown = { exists = var:vcce_prison_break_scheme }
+}

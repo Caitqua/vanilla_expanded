@@ -1,0 +1,261 @@
+﻿vcce_invite_to_conspiracy_interaction = {
+	category = interaction_category_friendly
+	icon = intrigue
+	send_name = vcce_invite_to_conspiracy_interaction
+	options_heading = invite_agent_to_scheme_interaction.t.options_header
+	send_options_exclusive = no
+	ai_instant_response = yes
+	can_send_despite_rejection = no
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			has_variable = vcce_conspiracy_active
+			is_target_in_variable_list = { name = vcce_conspiracy_recruit_candidates target = scope:recipient }
+		}
+	}
+
+	is_valid = { vcce_invitation_candidate_is_eligible = yes }
+
+	send_option = {
+		flag = opportunities_t1
+		localization = SCHEME_AGENT_OPPORTUNITIES_T1
+		is_valid = {
+			custom_tooltip = { text = vcce_invite_advantages_unavailable always = no }
+		}
+	}
+
+	send_option = {
+		flag = opportunities_t2
+		localization = SCHEME_AGENT_OPPORTUNITIES_T2
+		is_valid = {
+			custom_tooltip = { text = vcce_invite_advantages_unavailable always = no }
+		}
+	}
+
+	send_option = {
+		flag = gift
+		localization = SCHEME_AGENT_GOLD
+		is_valid = {
+			scope:actor.gold >= bribe_value
+			custom_tooltip = { text = offer_gold.tt.cannot_offer_both_bribes scope:gift_significant = no }
+		}
+		current_description = {
+			triggered_desc = {
+				trigger = { scope:actor.gold >= bribe_value }
+				desc = SCHEME_AGENT_GOLD_VALID
+			}
+		}
+	}
+
+	send_option = {
+		flag = gift_significant
+		localization = SCHEME_AGENT_GOLD_SIGNIFICANT
+		is_valid = {
+			scope:actor.gold >= greater_bribe_value
+			custom_tooltip = { text = offer_gold.tt.cannot_offer_both_bribes scope:gift = no }
+		}
+		current_description = {
+			triggered_desc = {
+				trigger = { scope:actor.gold >= greater_bribe_value }
+				desc = SCHEME_AGENT_GOLD_SIGNIFICANT_VALID
+			}
+		}
+	}
+
+	send_option = {
+		flag = offer_hook
+		localization = SCHEME_AGENT_HOOK
+		is_valid = {
+			scope:recipient = { NOT = { has_hook = scope:actor } }
+			scope:hook = no
+		}
+	}
+
+	send_option = {
+		flag = hook
+		localization = SCHEME_HOOK_EXPLICIT
+		is_valid = {
+			scope:actor = {
+				has_usable_hook = scope:recipient
+				NOT = { has_character_flag = vcce_support_use_hook }
+			}
+			scope:offer_hook = no
+		}
+	}
+
+	send_option = {
+		flag = prestige
+		localization = SCHEME_AGENT_PRESTIGE
+		is_valid = {
+			scope:actor.prestige >= prestige_bribe_value
+		}
+		current_description = {
+			triggered_desc = {
+				trigger = { scope:actor.prestige >= prestige_bribe_value }
+				desc = SCHEME_AGENT_PRESTIGE_VALID
+			}
+		}
+	}
+
+	send_option = {
+		flag = council_rights
+		localization = SCHEME_AGENT_COUNCIL_RIGHTS
+		is_valid = {
+			scope:recipient = {
+				liege ?= scope:actor
+				vassal_contract_has_modifiable_obligations = yes
+				NOR = {
+					has_trait = lazy
+					vassal_contract_has_flag = can_demand_council_seat
+					vassal_contract_has_flag = can_demand_kurultai_seat
+				}
+			}
+		}
+	}
+
+	send_option = {
+		flag = claimed_title
+		localization = SCHEME_AGENT_CLAIMED_TITLE
+		is_valid = {
+			scope:recipient = {
+				is_ruler = no
+				custom_tooltip = {
+					text = claimed_title.tt.no_valid_county
+					any_claim = { actor_has_valid_claimed_enticement_county_trigger = yes }
+				}
+			}
+		}
+	}
+
+	ai_accept = {
+		base = 0
+		modifier = { add = vcce_invitation_base_score desc = SORT_ACCEPTANCE }
+		modifier = {
+			add = vcce_invitation_support_score
+			desc = vcce_co_conspirator_role_title
+		}
+		modifier = {
+			scope:gift ?= yes
+			add = {
+				value = 10
+				if = { limit = { scope:recipient = { has_trait = greedy } } add = 10 }
+			}
+			desc = SCHEME_WITH_GIFT
+		}
+		modifier = {
+			scope:gift_significant ?= yes
+			add = {
+				value = 20
+				if = { limit = { scope:recipient = { has_trait = greedy } } add = 10 }
+			}
+			desc = SCHEME_WITH_GIFT_SIGNIFICANT
+		}
+		modifier = {
+			scope:offer_hook ?= yes
+			add = 20
+			desc = SCHEME_WITH_OFFER_HOOK
+		}
+		modifier = {
+			scope:hook ?= yes
+			add = 100
+			desc = SCHEME_WEAK_HOOK_USED
+		}
+		modifier = {
+			scope:prestige ?= yes
+			add = {
+				value = 20
+				if = { limit = { scope:recipient = { has_trait = arrogant } } add = 10 }
+				else_if = { limit = { scope:recipient = { has_trait = humble } } subtract = 10 }
+			}
+			desc = SCHEME_WITH_PRESTIGE
+		}
+		modifier = {
+			scope:council_rights ?= yes
+			add = {
+				value = 30
+				if = { limit = { scope:recipient = { has_trait = arrogant } } add = 10 }
+				else_if = { limit = { scope:recipient = { has_trait = humble } } subtract = 20 }
+			}
+			desc = SCHEME_WITH_COUNCIL_RIGHTS
+		}
+		modifier = {
+			scope:claimed_title ?= yes
+			add = {
+				value = 50
+				subtract = { value = scope:recipient.highest_held_title_tier add = -1 multiply = 10 }
+			}
+			desc = SCHEME_WITH_CLAIMED_TITLE
+		}
+	}
+
+	on_accept = {
+		scope:recipient = {
+			custom_tooltip = vcce_invite_to_conspiracy_recipient_effect
+			save_scope_as = vcce_recruit_candidate
+		}
+		if = {
+			limit = { vcce_invitation_candidate_is_eligible = yes }
+			scope:actor = {
+				if = {
+					limit = {
+						NOR = {
+							scope:gift ?= yes
+							scope:gift_significant ?= yes
+							scope:offer_hook ?= yes
+							scope:hook ?= yes
+							scope:prestige ?= yes
+							scope:council_rights ?= yes
+							scope:claimed_title ?= yes
+						}
+						vcce_conspiracy_recruit_support_bonus <= 0
+					}
+					custom_tooltip = offer_bribes.tt.window_jump_fix
+				}
+				hidden_effect = { vcce_commit_conspiracy_recruitment_effect = yes }
+				if = {
+					limit = { scope:gift ?= yes }
+					pay_short_term_gold = { gold = bribe_value target = scope:recipient }
+					stress_and_fulfillment_impact = { greedy = minor_stress_impact_gain }
+				}
+				else_if = {
+					limit = { scope:gift_significant ?= yes }
+					pay_short_term_gold = { gold = greater_bribe_value target = scope:recipient }
+					stress_and_fulfillment_impact = { greedy = medium_stress_impact_gain }
+				}
+				if = {
+					limit = { scope:offer_hook ?= yes }
+					scope:recipient = { add_hook = { type = favor_hook target = scope:actor } }
+				}
+				else_if = {
+					limit = { scope:hook ?= yes }
+					use_hook = scope:recipient
+				}
+				if = {
+					limit = { scope:prestige ?= yes }
+					add_prestige = { value = prestige_bribe_value multiply = -1 }
+					scope:recipient = { add_prestige = prestige_bribe_value }
+				}
+				if = {
+					limit = { scope:council_rights ?= yes }
+					scope:recipient = {
+						vassal_contract_set_obligation_level = { type = council_rights level = 1 }
+						set_subject_contract_modification_blocked = yes
+					}
+				}
+				if = {
+					limit = { scope:claimed_title ?= yes }
+					create_title_and_vassal_change = { type = granted save_scope_as = vcce_claimed_county_change }
+					random_held_title = {
+						limit = {
+							actor_has_valid_claimed_enticement_county_trigger = yes
+							scope:recipient = { has_claim_on = prev }
+						}
+						change_title_holder = { holder = scope:recipient change = scope:vcce_claimed_county_change }
+					}
+					resolve_title_and_vassal_change = scope:vcce_claimed_county_change
+				}
+			}
+		}
+	}
+}

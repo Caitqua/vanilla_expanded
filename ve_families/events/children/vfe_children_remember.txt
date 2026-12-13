@@ -1,6 +1,2 @@
 namespace = vfe_children_remember
 
-# 
-vfe_children_remember.1 = {
-	
-}

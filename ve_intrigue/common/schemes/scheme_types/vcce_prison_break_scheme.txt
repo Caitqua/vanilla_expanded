@@ -1,0 +1,55 @@
+﻿vcce_prison_break_scheme = {
+	skill = intrigue
+	desc = vcce_prison_break_scheme_desc
+	success_desc = vcce_prison_break_scheme_success_desc
+	icon = icon_scheme_abduct
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	target_type = character
+	category = hostile
+	is_secret = yes
+	uses_resistance = no
+
+	speed_per_skill_point = t2_spsp_owner_value
+	base_progress_goal = t3_base_phase_length_value
+	base_maximum_success = t3_base_max_success_value
+	phases_per_agent_charge = 1
+	success_chance_growth_per_skill_point = t2_scgpsp_value
+	spymaster_speed_per_skill_point = 0
+
+	valid = { scope:owner = { is_alive = yes is_imprisoned = no } }
+	starting_agent_slots = {
+		vcce_agent_jailor
+		agent_thief
+		agent_muscle
+		agent_infiltrator
+		agent_lookout
+	}
+	agent_groups_owner_perspective = { courtiers guests scripted_relations }
+	agent_groups_target_character_perspective = { courtiers }
+	valid_agent = {
+		is_valid_agent_standard_trigger = yes
+		is_adult = yes
+		is_imprisoned = no
+		this != scope:owner
+		this != scope:target
+	}
+	agent_leave_threshold = -25
+	agent_join_chance = {
+		base = 0
+		ai_agent_join_chance_basic_suite_modifier = yes
+		ai_agent_join_chance_hostile_grievous_modifier = yes
+	}
+	base_success_chance = {
+		base = 50
+		scheme_type_skill_success_chance_modifier = { SKILL = INTRIGUE }
+	}
+
+	on_phase_completed = { vcce_resolve_prison_break_effect = yes }
+	on_monthly = {
+		if = {
+			limit = { NOT = { vcce_prison_break_can_continue = yes } }
+			vcce_interrupt_prison_break_effect = yes
+		}
+	}
+	on_invalidated = { vcce_interrupt_prison_break_effect = yes }
+}

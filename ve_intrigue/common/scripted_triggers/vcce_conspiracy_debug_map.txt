@@ -1,0 +1,7 @@
+﻿# Head scope. Old or invalid entries cannot leak onto the map between maintenance ticks.
+vcce_debug_map_active_rescue = {
+	is_alive = yes
+	has_variable = vcce_conspiracy_active
+	var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+	var:vcce_conspiracy_prisoner ?= { is_alive = yes is_imprisoned = yes }
+}

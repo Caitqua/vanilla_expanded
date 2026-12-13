@@ -1,1 +1,29 @@
 namespace = vfe_siblings
+
+# An Unexpected Guest
+vfe_siblings.0001 = {
+	title = vfe_siblings.0001.t
+	desc = vfe_siblings.0001.desc
+
+	immediate = {
+
+	}
+
+	trigger = {
+
+	}
+
+	# They can stay for as long as they like!
+	option = {
+		name = vfe_siblings.0001.optA
+	}
+	# Of course they can stay for awhile. You have the perfect purpose for them
+	option = {
+		name = vfe_siblings.0001.optB
+	}
+	# You tell them to get out of your sight
+	option = {
+		name = vfe_siblings.0001.optC
+	}
+
+}

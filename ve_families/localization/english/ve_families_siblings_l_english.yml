@@ -1,0 +1,6 @@
+l_english:
+ vfe_siblings.0001.t: "An Unexpected Reunion"
+ vfe_siblings.0001.desc: "I am attending to my courtly affairs when a servant approaches me leading a familiar figure -- my [ROOT.Char.Custom2('RelationToMeShort', SCOPE.sC())], [scope:this_event_target.GetFirstName]!\n\n\"[scope:this_event_target.GetLiegeFullTitle] decided that my services were no longer needed in [GetHisHer] court. Can I ask to stay?\""
+ vfe_siblings.0001.optA: "Of course, "
+ vfe_siblings.0001.optB: ""
+ vfe_siblings.0001.optC: ""

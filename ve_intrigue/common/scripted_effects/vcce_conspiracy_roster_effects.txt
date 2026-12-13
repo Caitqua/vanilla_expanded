@@ -1,0 +1,236 @@
+﻿# View model only. Membership stays in vcce_active_co_conspirators.
+vcce_refresh_conspiracy_roster_display_effect = {
+	save_temporary_scope_as = vcce_roster_owner
+	if = {
+		limit = { has_variable_list = vcce_conspiracy_roster_display }
+		clear_variable_list = vcce_conspiracy_roster_display
+	}
+	if = {
+		limit = {
+			has_variable = vcce_conspiracy_general
+			var:vcce_conspiracy_general = { is_alive = yes }
+			NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = var:vcce_conspiracy_general } }
+		}
+		add_to_variable_list = { name = vcce_conspiracy_roster_display target = var:vcce_conspiracy_general }
+	}
+	if = {
+		limit = { has_variable_list = vcce_active_co_conspirators }
+		every_in_list = {
+			variable = vcce_active_co_conspirators
+			limit = { is_alive = yes }
+			scope:vcce_roster_owner = { add_to_variable_list = { name = vcce_conspiracy_roster_display target = prev } }
+		}
+	}
+	# Put the generic Recruit card in the first unoccupied cell.
+	add_to_variable_list = { name = vcce_conspiracy_roster_display target = flag:vcce_roster_recruit_tile }
+	if = {
+		limit = {
+			has_variable = vcce_conspiracy_goal_type
+			var:vcce_conspiracy_goal_type = flag:vcce_goal_free_prisoner
+			has_variable = vcce_conspiracy_route
+			var:vcce_conspiracy_route = flag:vcce_route_siege
+			NAND = {
+				has_variable = vcce_conspiracy_general
+				var:vcce_conspiracy_general = { is_alive = yes }
+			}
+		}
+		add_to_variable_list = { name = vcce_conspiracy_roster_display target = flag:vcce_roster_general_tile }
+	}
+	else_if = {
+		limit = {
+			has_variable = vcce_conspiracy_goal_type
+			var:vcce_conspiracy_goal_type = flag:vcce_goal_free_prisoner
+			has_variable = vcce_conspiracy_route
+			var:vcce_conspiracy_route = flag:vcce_route_prison_break
+			NAND = {
+				has_variable = vcce_conspiracy_siege_member
+				var:vcce_conspiracy_siege_member = { is_alive = yes }
+			}
+		}
+		add_to_variable_list = { name = vcce_conspiracy_roster_display target = flag:vcce_roster_siege_tile }
+	}
+}
+
+vcce_refresh_recruit_picker_display_effect = {
+	save_scope_as = vcce_picker_head
+	if = {
+		limit = { has_variable_list = vcce_recruit_picker_display }
+		clear_variable_list = vcce_recruit_picker_display
+	}
+
+	if = {
+		limit = { has_variable_list = vcce_conspiracy_recruit_candidates }
+		ordered_in_list = {
+			variable = vcce_conspiracy_recruit_candidates
+			order_by = vcce_recruit_picker_order_value
+			# Keep the full candidate pool; ordering must not truncate it.
+			max = {
+				value = 0
+				every_in_list = {
+					variable = vcce_conspiracy_recruit_candidates
+					add = 1
+				}
+			}
+			check_range_bounds = no
+			limit = {
+				is_alive = yes
+				trigger_if = {
+					limit = { scope:vcce_picker_head = { has_character_flag = vcce_picker_filter_willing } }
+					vcce_recruit_picker_candidate_acceptance >= 0
+				}
+				trigger_if = {
+					limit = { scope:vcce_picker_head = { has_character_flag = vcce_picker_filter_hook } }
+					scope:vcce_picker_head = { has_usable_hook = prev }
+				}
+			}
+			scope:vcce_picker_head = { add_to_variable_list = { name = vcce_recruit_picker_display target = prev } }
+		}
+	}
+
+	add_character_flag = vcce_picker_display_ready
+}
+
+vcce_clear_support_recruitment_effect = {
+	if = {
+		limit = { has_character_flag = vcce_support_recruit_helpers }
+		remove_character_flag = vcce_support_recruit_helpers
+	}
+	if = {
+		limit = { has_variable = vcce_support_recruiter }
+		remove_variable = vcce_support_recruiter
+	}
+	if = {
+		limit = { has_character_flag = vcce_support_use_hook }
+		remove_character_flag = vcce_support_use_hook
+	}
+}
+
+vcce_build_inside_candidate_list_effect = {
+	save_temporary_scope_as = vcce_inside_head
+	add_character_flag = vcce_recruiting_conspiracy_siege
+	if = {
+		limit = { has_character_flag = vcce_recruiting_conspiracy_general }
+		remove_character_flag = vcce_recruiting_conspiracy_general
+	}
+	if = {
+		limit = { has_variable_list = vcce_conspiracy_recruit_candidates }
+		clear_variable_list = vcce_conspiracy_recruit_candidates
+	}
+	# Man on the Inside must already serve at the current jailor's court.
+	if = {
+		limit = {
+			has_variable = vcce_conspiracy_prisoner
+			var:vcce_conspiracy_prisoner = {
+				is_imprisoned = yes
+				exists = imprisoner
+			}
+		}
+		var:vcce_conspiracy_prisoner.imprisoner = {
+			save_temporary_scope_as = vcce_inside_jailor
+			every_courtier_or_guest = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+					this != scope:vcce_inside_head
+					is_courtier_of = scope:vcce_inside_jailor
+				}
+				save_temporary_scope_as = vcce_inside_candidate
+				scope:vcce_inside_head = {
+					if = {
+						limit = {
+							NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_inside_candidate } }
+							NOT = { is_target_in_variable_list = { name = vcce_conspiracy_recruit_candidates target = scope:vcce_inside_candidate } }
+							trigger_if = {
+								limit = { has_character_flag = vcce_support_use_hook }
+								var:vcce_support_recruiter = { has_usable_hook = scope:vcce_inside_candidate }
+							}
+							trigger_if = {
+								limit = { has_variable = vcce_conspiracy_general }
+								var:vcce_conspiracy_general != scope:vcce_inside_candidate
+							}
+						}
+						add_to_variable_list = { name = vcce_conspiracy_recruit_candidates target = scope:vcce_inside_candidate }
+					}
+				}
+			}
+			every_courtier_away = {
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+					this != scope:vcce_inside_head
+					is_courtier_of = scope:vcce_inside_jailor
+				}
+				save_temporary_scope_as = vcce_inside_candidate
+				scope:vcce_inside_head = {
+					if = {
+						limit = {
+							NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_inside_candidate } }
+							NOT = { is_target_in_variable_list = { name = vcce_conspiracy_recruit_candidates target = scope:vcce_inside_candidate } }
+							trigger_if = {
+								limit = { has_character_flag = vcce_support_use_hook }
+								var:vcce_support_recruiter = { has_usable_hook = scope:vcce_inside_candidate }
+							}
+							trigger_if = {
+								limit = { has_variable = vcce_conspiracy_general }
+								var:vcce_conspiracy_general != scope:vcce_inside_candidate
+							}
+						}
+						add_to_variable_list = { name = vcce_conspiracy_recruit_candidates target = scope:vcce_inside_candidate }
+					}
+				}
+			}
+		}
+	}
+}
+
+vcce_commit_conspiracy_recruitment_effect = {
+	save_scope_as = vcce_recruiting_head
+	if = {
+		limit = { has_character_flag = vcce_recruiting_conspiracy_general }
+		set_variable = { name = vcce_conspiracy_general value = scope:vcce_recruit_candidate }
+		remove_character_flag = vcce_recruiting_conspiracy_general
+	}
+	else_if = {
+		limit = { has_character_flag = vcce_recruiting_conspiracy_siege }
+		set_variable = { name = vcce_conspiracy_siege_member value = scope:vcce_recruit_candidate }
+		if = {
+			limit = { has_character_flag = vcce_support_use_hook has_variable = vcce_support_recruiter }
+			var:vcce_support_recruiter = { use_hook = scope:vcce_recruit_candidate }
+		}
+		vcce_clear_support_recruitment_effect = yes
+		remove_character_flag = vcce_recruiting_conspiracy_siege
+	}
+	# Prepend the recruit without rearranging any previous members.
+	scope:vcce_recruit_candidate = { add_to_temporary_list = vcce_reordered_conspiracy_members }
+	if = {
+		limit = {
+			has_variable = vcce_conspiracy_general
+			var:vcce_conspiracy_general = { is_alive = yes }
+			var:vcce_conspiracy_general != scope:vcce_recruit_candidate
+			NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = var:vcce_conspiracy_general } }
+		}
+		var:vcce_conspiracy_general = { add_to_temporary_list = vcce_reordered_conspiracy_members }
+	}
+	if = {
+		limit = { has_variable_list = vcce_active_co_conspirators }
+		every_in_list = {
+			variable = vcce_active_co_conspirators
+			limit = {
+				is_alive = yes
+				this != scope:vcce_recruit_candidate
+			}
+			add_to_temporary_list = vcce_reordered_conspiracy_members
+		}
+		clear_variable_list = vcce_active_co_conspirators
+	}
+	every_in_list = {
+		list = vcce_reordered_conspiracy_members
+		scope:vcce_recruiting_head = { add_to_variable_list = { name = vcce_active_co_conspirators target = prev } }
+	}
+	clear_variable_list = vcce_conspiracy_recruit_candidates
+	vcce_refresh_conspiracy_roster_display_effect = yes
+	vcce_clear_support_recruitment_effect = yes
+	add_character_flag = { flag = vcce_conspiracy_invite_completed days = 1 }
+}

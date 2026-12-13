@@ -1,0 +1,111 @@
+﻿# The same prisoner must still be held by the scheme's target.
+vcce_prison_break_can_continue = {
+	exists = scheme_target_character
+	exists = scheme_owner
+	scheme_target_character = { is_alive = yes }
+	var:vcce_break_prisoner ?= {
+		is_alive = yes
+		is_imprisoned = yes
+		is_imprisoned_by = prev.scheme_target_character
+	}
+	scheme_owner = {
+		is_alive = yes
+		is_imprisoned = no
+	}
+	trigger_if = {
+		limit = { has_variable = vcce_break_standalone }
+		# The perk gates starting the scheme, not its ongoing progress.
+		NOT = { scheme_owner = scheme_target_character }
+	}
+	trigger_else = {
+		scheme_owner = { is_courtier_of = prev.scheme_target_character }
+		var:vcce_break_head ?= {
+			has_variable = vcce_conspiracy_active
+			var:vcce_conspiracy_route ?= flag:vcce_route_prison_break
+			var:vcce_prison_break_scheme ?= prev
+			var:vcce_conspiracy_prisoner ?= prev.var:vcce_break_prisoner
+			var:vcce_conspiracy_siege_member ?= prev.scheme_owner
+		}
+	}
+}
+
+# Character scope: the head specifically chose the military Free Prisoner route.
+vcce_is_free_prisoner_siege_head = {
+	has_variable = vcce_conspiracy_active
+	var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+	var:vcce_conspiracy_route ?= flag:vcce_route_siege
+}
+
+# Prisoner scope. Only the direct captor is a legal CB target.
+vcce_cb_prisoner_is_held_by_defender = {
+	is_alive = yes
+	is_imprisoned = yes
+	is_imprisoned_by = scope:defender
+}
+
+# CB scope. The war keeps its original prisoner even if the player starts a new goal.
+vcce_cb_free_prisoner_war_has_valid_objective = {
+	scope:war.var:vcce_cb_named_prisoner ?= { vcce_cb_prisoner_is_held_by_defender = yes }
+	scope:attacker = {
+		vcce_is_free_prisoner_siege_head = yes
+		var:vcce_free_prisoner_war ?= scope:war
+		var:vcce_conspiracy_prisoner ?= scope:war.var:vcce_cb_named_prisoner
+	}
+}
+
+# Character scope: usable both at recruitment and again when the war starts.
+vcce_free_prisoner_ally_can_fight = {
+	is_alive = yes
+	is_adult = yes
+	is_landed = yes
+	is_ruler = yes
+	is_imprisoned = no
+	this != $ENEMY$
+	NOR = {
+		is_vassal_or_below_of = $ENEMY$
+		is_allied_to = $ENEMY$
+		has_truce = $ENEMY$
+	}
+}
+
+# Interaction scope: always tied to the head's current prisoner and captor.
+vcce_can_recruit_free_prisoner_ally = {
+	scope:actor = {
+		vcce_is_free_prisoner_siege_head = yes
+		OR = {
+			vcce_conspiracy_roster_has_room = yes
+			vcce_conspiracy_member_already_counted = { CHARACTER = scope:recipient }
+		}
+		is_imprisoned = no
+		var:vcce_conspiracy_prisoner ?= { is_alive = yes is_imprisoned = yes exists = imprisoner }
+		NOT = {
+			var:vcce_conspiracy_ally ?= {
+				vcce_free_prisoner_ally_can_fight = { ENEMY = scope:actor.var:vcce_conspiracy_prisoner.imprisoner }
+			}
+		}
+	}
+	scope:recipient = {
+		this != scope:actor
+		this != scope:actor.var:vcce_conspiracy_prisoner
+		vcce_free_prisoner_ally_can_fight = { ENEMY = scope:actor.var:vcce_conspiracy_prisoner.imprisoner }
+		NOT = { is_at_war_with = scope:actor }
+		in_diplomatic_range = scope:actor
+		OR = {
+			is_close_or_extended_family_of = scope:actor
+			is_spouse_of = scope:actor
+			is_close_or_extended_family_of = scope:actor.var:vcce_conspiracy_prisoner
+			is_spouse_of = scope:actor.var:vcce_conspiracy_prisoner
+			is_allied_to = scope:actor
+			scope:actor = { any_neighboring_and_across_water_realm_owner = { this = scope:recipient } }
+		}
+	}
+	trigger_if = {
+		limit = { exists = scope:actor.var:vcce_free_prisoner_war }
+		scope:recipient = {
+			NOR = {
+				is_attacker_in_war = scope:actor.var:vcce_free_prisoner_war
+				is_defender_in_war = scope:actor.var:vcce_free_prisoner_war
+			}
+		}
+	}
+}

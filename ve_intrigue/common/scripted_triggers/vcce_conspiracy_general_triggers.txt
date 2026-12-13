@@ -1,0 +1,36 @@
+﻿# Scoped to a candidate; root is the conspiracy leader.
+vcce_can_recruit_conspiracy_general = {
+	this != root
+	can_be_commander_basic_trigger = { ARMY_OWNER = root }
+	can_be_commander_now_trigger = { ARMY_OWNER = root }
+	root = {
+		trigger_if = {
+			limit = { has_variable = vcce_conspiracy_prisoner }
+			var:vcce_conspiracy_prisoner != prev
+		}
+	}
+	OR = {
+		is_courtier_of = root
+		is_vassal_of = root
+		AND = {
+			is_pool_guest_of = root
+			root = {
+				is_character_interaction_valid = {
+					interaction = recruit_guest_interaction
+					recipient = prev
+				}
+			}
+		}
+		AND = {
+			in_diplomatic_range = root
+			is_ruler = no
+			root = {
+				is_character_interaction_potentially_accepted = {
+					interaction = invite_to_court_interaction
+					recipient = prev
+					required_response = yes
+				}
+			}
+		}
+	}
+}

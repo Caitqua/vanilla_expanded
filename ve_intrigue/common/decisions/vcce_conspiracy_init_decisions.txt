@@ -1,0 +1,142 @@
+﻿vcce_create_conspiracy_decision = {
+	ai_check_interval = 0
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	desc = vcce_create_conspiracy_decision.desc
+
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CHOOSE_CONSPIRACY_TYPE_BUTTON"
+		show_from_start = yes
+
+		item = { # Conspiracy Type #1
+			value = vcce_conspiracy_type1_decision
+
+			localization = vcce_conspiracy_free_prisoner_decision_title
+
+			is_shown = {
+				is_ai = no
+				is_ruler=  yes
+				is_landless_adventurer = no
+			}
+			is_valid = {
+				NOT = {
+					has_variable = vcce_conspiracy_active
+				}
+			}
+
+			current_description = vcce_conspiracy_free_prisoner_decision_tooltip
+		}
+		item = { # Conspiracy Type #2
+			value = vcce_conspiracy_blood_feud_decision
+
+			localization = vcce_conspiracy_blood_feud_decision_title
+
+			is_shown = {
+				is_ai = no
+				is_ruler=  yes
+				is_landless_adventurer = no
+			}
+			is_valid = {
+				NOT = {
+					has_variable = vcce_conspiracy_active
+				}
+			}
+
+			current_description = vcce_conspiracy_blood_feud_decision_tooltip
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			if = { # Conspiracy Type No. 1
+				limit = { scope:vcce_conspiracy_type1_decision = yes }
+				hidden_effect = {
+					add_character_flag = { flag = vcce_conspiracy_prisoner_picker_pending days = 1 }
+				}
+			}
+			else_if = { # Conspiracy Type No. 2
+				limit = { scope:vcce_conspiracy_blood_feud_decision = yes }
+				hidden_effect = {
+					trigger_event = vcce_conspiracy_init.0002
+				}
+			}
+		}
+	}
+}
+
+vcce_choose_conspiracy_prisoner_decision = {
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+	is_invisible = yes
+	ai_check_interval = 0
+
+	is_shown = { is_ai = no }
+	is_valid = {
+		NOT = { has_variable = vcce_conspiracy_active }
+		exists = scope:selected_item
+		scope:selected_item = {
+			is_alive = yes
+			is_imprisoned = yes
+			in_diplomatic_range = root
+			this != root
+		}
+	}
+
+	widget = {
+		gui = "decision_view_widget_select_character"
+		controller = select_scope_object
+		show_from_start = yes
+		decision_to_second_step_button = "SELECT"
+
+		# Only build the list when the player opens the picker.
+		setup_items = {
+			every_living_character = {
+				limit = {
+					is_imprisoned = yes
+					in_diplomatic_range = scope:actor
+					this != scope:actor
+				}
+				add_to_list = item_list
+			}
+		}
+
+		is_item_valid = {
+			is_alive = yes
+			is_imprisoned = yes
+			in_diplomatic_range = scope:actor
+			this != scope:actor
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			scope:selected_item = { save_scope_as = vcce_conspiracy_prisoner }
+			trigger_event = vcce_conspiracy_init.0001
+		}
+	}
+}
+
+vcce_cancel_conspiracy_decision = {
+	ai_check_interval = 0
+	is_invisible = yes
+	picture = { reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds" }
+
+	is_shown = {
+		is_ai = no
+		has_variable = vcce_conspiracy_active
+	}
+
+	is_valid = {
+		has_variable = vcce_conspiracy_active
+	}
+
+	effect = {
+		hidden_effect = {
+			if = {
+				limit = { exists = var:vcce_conspiracy_prisoner }
+				vcce_notify_rescue_result = { RESULT = vcce_rescue_disbanded }
+			}
+			vcce_clear_conspiracy_effect = yes
+		}
+	}
+}

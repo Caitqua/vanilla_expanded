@@ -1,0 +1,6 @@
+﻿l_english:
+ vcce_conspiracy_init_template.0001.t: "#color:{1.0,0.4,0.74} #italic # TODO: Founding event title#!#!"
+ vcce_conspiracy_init_template.0001.desc: "#color:{1.0,0.4,0.74} #italic # TODO: Founding event description#!#!"
+ vcce_conspiracy_init_template.0001.a: "#color:{1.0,0.4,0.74} #italic # TODO: Option 1#!#!"
+ vcce_conspiracy_init_template.0001.b: "#color:{1.0,0.4,0.74} #italic # TODO: Option 2#!#!"
+ vcce_conspiracy_init_template.0001.c: "#color:{1.0,0.4,0.74} #italic # TODO: Option 3#!#!"

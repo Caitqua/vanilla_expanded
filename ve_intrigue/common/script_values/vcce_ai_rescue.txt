@@ -1,0 +1,19 @@
+﻿# Potential rescuer scope. Only the imprisonment callback uses this percentage.
+vcce_immediate_rescue_chance = {
+	value = 5
+	if = { limit = { has_trait = loyal } add = 5 }
+	if = { limit = { has_trait = compassionate } add = 5 }
+	if = {
+		limit = {
+			has_trait = family_first
+			OR = {
+				is_spouse_of = scope:vcce_conspiracy_prisoner
+				is_close_family_of = scope:vcce_conspiracy_prisoner
+			}
+		}
+		add = 10
+	}
+	if = { limit = { has_trait = brave } add = 3 }
+	if = { limit = { has_trait = schemer } add = 3 }
+	max = 30
+}

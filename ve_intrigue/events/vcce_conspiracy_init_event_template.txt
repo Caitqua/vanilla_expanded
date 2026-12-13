@@ -1,0 +1,25 @@
+namespace = vcce_conspiracy_init_template
+
+vcce_conspiracy_init_template.0001 = {
+	type = character_event
+	title = vcce_conspiracy_init_template.0001.t
+	desc = vcce_conspiracy_init_template.0001.desc
+
+	option = {
+		name = vcce_conspiracy_init_template.0001.a
+		# TODO: Set up the first conspiracy path.
+		set_variable = vcce_conspiracy_active
+	}
+
+	option = {
+		name = vcce_conspiracy_init_template.0001.b
+		# TODO: Set up the second conspiracy path.
+		set_variable = vcce_conspiracy_active
+	}
+
+	option = {
+		name = vcce_conspiracy_init_template.0001.c
+		# TODO: Set up the third conspiracy path.
+		set_variable = vcce_conspiracy_active
+	}
+}

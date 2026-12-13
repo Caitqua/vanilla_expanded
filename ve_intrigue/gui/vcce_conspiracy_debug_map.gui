@@ -1,0 +1,47 @@
+﻿types VCCEDebugConspiracyMap {
+	type vcce_conspiracy_debug_province_pins = widget {
+		name = "vcce_conspiracy_debug_province_pins"
+		parentanchor = center
+		widgetanchor = bottom|hcenter
+		position = { 0 -18 }
+		allow_outside = yes
+		visible = "[And(InDebugMode, And(IsDefaultGUIMode, GetVariableSystem.Exists('vcce_debug_conspiracy_map')))]"
+
+		flowcontainer = {
+			parentanchor = center
+			direction = vertical
+			allow_outside = yes
+			ignoreinvisible = yes
+			visible = "[GetScriptedGui('vcce_debug_map_has_pin').IsShown(GuiScope.SetRoot(ProvinceIcon.GetProvince.MakeScope).End)]"
+			datamodel = "[GetGlobalList('vcce_active_conspiracy_heads')]"
+
+			item = {
+				flowcontainer = {
+					datacontext = "[Scope.Char]"
+					direction = vertical
+					ignoreinvisible = yes
+					allow_outside = yes
+					visible = "[Or(GetScriptedGui('vcce_debug_map_head_pin').IsShown(GuiScope.SetRoot(Character.MakeScope).AddScope('vcce_map_province', ProvinceIcon.GetProvince.MakeScope).End), GetScriptedGui('vcce_debug_map_prisoner_pin').IsShown(GuiScope.SetRoot(Character.MakeScope).AddScope('vcce_map_province', ProvinceIcon.GetProvince.MakeScope).End))]"
+
+					text_single = {
+						visible = "[GetScriptedGui('vcce_debug_map_head_pin').IsShown(GuiScope.SetRoot(Character.MakeScope).AddScope('vcce_map_province', ProvinceIcon.GetProvince.MakeScope).End)]"
+						raw_text = "Head: [Character.GetTitledFirstNameNoTooltip]"
+						raw_tooltip = "[Character.GetTitledFirstNameNoTooltip] → Free [Character.MakeScope.GetVariable('vcce_conspiracy_prisoner').Char.GetTitledFirstNameNoTooltip]"
+						filter_mouse = all
+						using = Font_Size_Small
+						default_format = "#strong_glow;high"
+					}
+
+					text_single = {
+						visible = "[GetScriptedGui('vcce_debug_map_prisoner_pin').IsShown(GuiScope.SetRoot(Character.MakeScope).AddScope('vcce_map_province', ProvinceIcon.GetProvince.MakeScope).End)]"
+						raw_text = "Target: [Character.MakeScope.GetVariable('vcce_conspiracy_prisoner').Char.GetTitledFirstNameNoTooltip]"
+						raw_tooltip = "[Character.GetTitledFirstNameNoTooltip] → Free [Character.MakeScope.GetVariable('vcce_conspiracy_prisoner').Char.GetTitledFirstNameNoTooltip]"
+						filter_mouse = all
+						using = Font_Size_Small
+						default_format = "#strong_glow;high"
+					}
+				}
+			}
+		}
+	}
+}
