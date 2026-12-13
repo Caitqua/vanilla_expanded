@@ -1,0 +1,70 @@
+﻿vcce_commissioned_prison_break_contract = {
+	group = laamp_contracts_criminal_group
+	icon = "gfx/interface/icons/casus_bellis/fp3_free_house_member.dds"
+	travel = no
+	is_criminal = yes
+	use_diplomatic_range = no
+
+	# The GUI explicitly creates this job; don't generate it in ordinary job pools.
+	weight = { value = 0 }
+
+	valid_to_create = {
+		vcce_commissioned_break_taker_available = yes
+		scope:employer ?= { has_character_flag = vcce_authorizing_break_commission }
+	}
+	valid_to_accept = {
+		vcce_commissioned_break_taker_available = yes
+		scope:employer ?= { has_variable = vcce_conspiracy_active }
+	}
+	valid_to_keep = {
+		has_variable = vcce_break_offer_open
+		vcce_commissioned_break_objective_valid = yes
+		var:vcce_break_hired_adventurer ?= { vcce_commissioned_break_taker = yes }
+	}
+	valid_to_continue = {
+		vcce_commissioned_break_objective_valid = yes
+		task_contract_taker ?= { vcce_commissioned_break_taker_available = yes }
+	}
+
+	on_accepted = {
+		save_scope_as = task_contract
+		# Check again so a withdrawn offer can't send a letter or start a scheme.
+		if = {
+			limit = {
+				vcce_commissioned_break_is_live = yes
+				NOT = { has_variable = vcce_commission_acceptance_sent }
+				exists = task_contract_taker
+			}
+			set_variable = vcce_commission_acceptance_sent
+			task_contract_taker = { save_scope_as = vcce_commission_letter_adventurer }
+			var:task_contract_object = { save_scope_as = vcce_commission_letter_prisoner }
+			task_contract_employer = {
+				set_variable = { name = vcce_break_card_status value = flag:vcce_break_card_accepted }
+				vcce_refresh_conspiracy_roster_display_effect = yes
+				trigger_event = vcce_commissioned_prison_break.0001
+			}
+			debug_log = "VCCE: Prison Break commission accepted"
+			task_contract_taker = { trigger_event = ep3_contract_event.0030 }
+		}
+	}
+	on_invalidated = {
+		vcce_detach_commissioned_break_effect = yes
+		scheme ?= { end_scheme = yes }
+	}
+
+	task_contract_reward = {
+		success_standard = {
+			effect = { vcce_finish_commissioned_break_success_effect = yes }
+		}
+		failure_standard = {
+			positive = no
+			effect = {
+				if = {
+					limit = { vcce_commissioned_break_objective_valid = yes }
+					task_contract_employer = { vcce_notify_rescue_result = { RESULT = vcce_rescue_failed } }
+				}
+				vcce_detach_commissioned_break_effect = yes
+			}
+		}
+	}
+}

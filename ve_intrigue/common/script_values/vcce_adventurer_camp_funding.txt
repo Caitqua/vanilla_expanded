@@ -1,0 +1,2 @@
+﻿# The one-time payment is separate from the Prison Break contract reward.
+vcce_invited_camp_travel_gold = 25

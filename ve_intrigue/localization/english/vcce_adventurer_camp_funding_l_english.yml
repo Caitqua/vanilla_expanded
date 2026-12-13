@@ -1,0 +1,10 @@
+﻿l_english:
+ vcce_camp_funding.0002.opening: "#color:{1.0,0.4,0.74} #italic # TODO: Travel funds requested#!#!"
+ vcce_camp_funding.0002.desc: "#color:{1.0,0.4,0.74} #italic # TODO: The Prison Break contract is still unclaimed. [scope:vcce_camp_arranger.GetTitledFirstName] can invite [scope:vcce_camp_candidate.GetTitledFirstName] to move camp here if their travel expenses are covered.#!#!"
+ vcce_camp_funding.0002.fund: "#color:{1.0,0.4,0.74} #italic # TODO: Pledge 25 gold if they accept#!#!"
+ vcce_camp_funding.0002.self_fund: "#color:{1.0,0.4,0.74} #italic # TODO: Have the Co-Conspirator pay 25 gold#!#!"
+ vcce_camp_funding.0002.decline: "#color:{1.0,0.4,0.74} #italic # TODO: Keep waiting for a local camp#!#!"
+ vcce_camp_funding.0003.opening: "#color:{1.0,0.4,0.74} #italic # TODO: Invitation to move camp#!#!"
+ vcce_camp_funding.0003.desc: "#color:{1.0,0.4,0.74} #italic # TODO: [scope:vcce_camp_arranger.GetTitledFirstName] offers 25 gold in travel expenses for moving your camp to [scope:vcce_camp_head.GetTitledFirstNamePossessive] capital.#!#!"
+ vcce_camp_funding.0003.accept: "#color:{1.0,0.4,0.74} #italic # TODO: Accept and move camp#!#!"
+ vcce_camp_funding.0003.decline: "#color:{1.0,0.4,0.74} #italic # TODO: Decline the invitation#!#!"

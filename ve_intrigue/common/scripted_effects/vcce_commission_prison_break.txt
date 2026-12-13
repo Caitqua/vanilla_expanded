@@ -1,0 +1,222 @@
+﻿# Head scope; the chosen roster member arranges the contract on the head's behalf.
+vcce_commission_prison_break_effect = {
+	if = {
+		limit = {
+			has_variable = vcce_conspiracy_active
+			var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+			var:vcce_conspiracy_prisoner ?= { is_alive = yes is_imprisoned = yes exists = imprisoner }
+			OR = { exists = capital_province exists = location }
+		}
+		save_temporary_scope_as = vcce_contract_sponsor
+		var:vcce_conspiracy_prisoner = { save_temporary_scope_as = vcce_contract_prisoner }
+		scope:vcce_contract_prisoner.imprisoner = { save_temporary_scope_as = vcce_contract_captor }
+		if = {
+			limit = { exists = capital_province }
+			capital_province = { save_temporary_scope_as = vcce_contract_posting }
+		}
+		else = { location = { save_temporary_scope_as = vcce_contract_posting } }
+		if = {
+			limit = { exists = scope:vcce_contract_captor.capital_province }
+			scope:vcce_contract_captor.capital_province = { save_temporary_scope_as = vcce_contract_destination }
+		}
+		else_if = {
+			limit = { exists = scope:vcce_contract_prisoner.location }
+			scope:vcce_contract_prisoner.location = { save_temporary_scope_as = vcce_contract_destination }
+		}
+		else = {
+			scope:vcce_contract_posting = { save_temporary_scope_as = vcce_contract_destination }
+		}
+		add_character_flag = vcce_authorizing_break_commission
+		random_domicile = {
+			limit = {
+				domicile_location ?= {
+					squared_distance = { target = scope:vcce_contract_posting value <= define:NTaskContract|ADVENTURER_DISTANCE_RESTRICTION }
+				}
+				owner ?= {
+					vcce_commissioned_break_taker_available = yes
+					trigger_if = {
+						limit = { exists = scope:vcce_commission_preferred_camp }
+						scope:vcce_commission_preferred_camp ?= this
+					}
+					this != scope:vcce_contract_sponsor
+					this != scope:vcce_contract_captor
+					this != scope:vcce_contract_prisoner
+					NOT = { is_at_war_with = scope:vcce_contract_sponsor }
+					NOT = { has_relation_rival = scope:vcce_contract_sponsor }
+					OR = {
+						scope:vcce_commission_preferred_camp ?= this
+						scope:vcce_contract_sponsor.highest_held_title_tier <= tier_county
+						AND = {
+							scope:vcce_contract_sponsor.highest_held_title_tier <= tier_duchy
+							scope:vcce_contract_sponsor = { government_has_flag = government_is_nomadic }
+						}
+						scope:vcce_contract_sponsor.highest_held_title_tier <= prestige_level
+						scope:vcce_contract_sponsor = { is_contact_of = prev }
+					}
+					can_create_task_contract = { type_name = vcce_commissioned_prison_break_contract employer = scope:vcce_contract_sponsor }
+				}
+			}
+			weight = {
+				base = 1
+				modifier = { factor = 4 owner = { has_realm_law_flag = laamp_contracts_weight_up_criminal } }
+			}
+			owner = { save_temporary_scope_as = vcce_contract_adventurer }
+		}
+		if = {
+			limit = { exists = scope:vcce_contract_adventurer }
+			scope:vcce_contract_adventurer = {
+				create_task_contract = {
+					task_contract_type = vcce_commissioned_prison_break_contract
+					task_contract_tier = scope:vcce_contract_sponsor.task_contract_tier_value
+					location = scope:vcce_contract_posting
+					destination = scope:vcce_contract_destination
+					target = scope:vcce_contract_captor
+					task_contract_employer = scope:vcce_contract_sponsor
+					save_scope_as = vcce_posted_break_contract
+				}
+				if = {
+					limit = { exists = scope:vcce_posted_break_contract }
+					grab_gold_fuzz_number_effect = yes
+					scope:vcce_posted_break_contract = {
+						save_scope_as = task_contract
+						set_variable = { name = task_contract_employer value = scope:vcce_contract_sponsor }
+						set_variable = { name = task_contract_object value = scope:vcce_contract_prisoner }
+						set_variable = { name = task_contract_target value = scope:vcce_contract_captor }
+						set_variable = { name = task_contract_destination value = scope:vcce_contract_destination }
+						set_variable = { name = gold_success_standard value = scope:vcce_contract_adventurer.task_contract_success_gold_gain_full_value }
+						set_variable = { name = vcce_break_offer_open value = yes days = 90 }
+						set_variable = { name = vcce_break_hired_adventurer value = scope:vcce_contract_adventurer }
+						set_variable = { name = vcce_break_arranger value = scope:vcce_support_actor }
+					}
+					debug_log = "VCCE: Prison Break commission posted"
+					scope:vcce_contract_sponsor = {
+						if = { limit = { has_variable = vcce_break_commission_waiting } remove_variable = vcce_break_commission_waiting }
+						vcce_clear_camp_funding_effect = yes
+						set_variable = { name = vcce_commissioned_break value = scope:vcce_posted_break_contract }
+						set_variable = { name = vcce_break_card_status value = flag:vcce_break_card_open }
+						send_interface_message = {
+							title = laamp_prison_break_contract_contract
+							desc = vcce_commissioned_break_posted
+							left_icon = scope:vcce_contract_adventurer
+							right_icon = scope:vcce_contract_prisoner
+						}
+					}
+					if = {
+						limit = { is_ai = yes can_accept_task_contract = scope:vcce_posted_break_contract }
+						accept_task_contract = scope:vcce_posted_break_contract
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:vcce_posted_break_contract } }
+			if = {
+				limit = { exists = scope:vcce_contract_adventurer }
+				if = { limit = { has_variable = vcce_break_commission_waiting } remove_variable = vcce_break_commission_waiting }
+				vcce_clear_camp_funding_effect = yes
+				set_variable = { name = vcce_break_card_status value = flag:vcce_break_card_post_rejected }
+				debug_log = "VCCE: Prison Break commission not posted (engine rejected creation)"
+				send_interface_message = {
+					title = laamp_prison_break_contract_contract
+					desc = vcce_commissioned_break_post_rejected
+					left_icon = scope:vcce_contract_prisoner
+				}
+			}
+			else = {
+				if = {
+					limit = { NOT = { has_variable = vcce_break_commission_waiting } }
+					set_variable = vcce_break_commission_waiting
+					vcce_begin_camp_funding_wait_effect = yes
+					debug_log = "VCCE: Prison Break commission open, waiting for a nearby adventurer"
+				}
+				set_variable = { name = vcce_break_card_status value = flag:vcce_break_card_open }
+			}
+		}
+		remove_character_flag = vcce_authorizing_break_commission
+	}
+}
+
+# Contract scope. An unrelated or already superseded contract cannot clear a newer one.
+vcce_detach_commissioned_break_effect = {
+	save_temporary_scope_as = vcce_ending_break_contract
+	task_contract_employer ?= {
+		if = {
+			limit = { var:vcce_commissioned_break ?= scope:vcce_ending_break_contract }
+			remove_variable = vcce_commissioned_break
+			if = {
+				limit = { has_variable = vcce_conspiracy_active }
+				set_variable = { name = vcce_break_card_status value = flag:vcce_break_card_ended }
+				vcce_refresh_conspiracy_roster_display_effect = yes
+			}
+		}
+	}
+}
+
+vcce_finish_commissioned_break_success_effect = {
+	if = {
+		limit = { vcce_commissioned_break_objective_valid = yes }
+		save_temporary_scope_as = vcce_resolved_break_contract
+		task_contract_employer = { save_temporary_scope_as = vcce_contract_rescue_head }
+		var:task_contract_object = { save_temporary_scope_as = vcce_contract_rescued_prisoner }
+		var:task_contract_target = { save_temporary_scope_as = vcce_contract_rescue_captor }
+		scope:vcce_contract_rescue_head = {
+			set_variable = { name = vcce_rescue_captor value = scope:vcce_contract_rescue_captor }
+			add_character_flag = vcce_resolving_prison_break
+		}
+		scope:vcce_contract_rescued_prisoner = { release_from_prison = yes }
+		if = {
+			limit = { scope:vcce_contract_rescued_prisoner = { is_alive = yes is_imprisoned = no } }
+			save_scope_value_as = { name = extra_reward value = flag:no }
+			scope:vcce_resolved_break_contract = {
+				laamp_rewards_disburse_ordinary_currency_effect = {
+					GOLD = scope:vcce_resolved_break_contract.var:gold_success_standard
+					PRESTIGE = task_contract_success_prestige_gain_full_value
+					PIETY = 0
+					PROVISIONS = task_contract_success_provisions_gain_minor_value
+					OPINION = task_contract_opinion_standard_reward_value
+					OPINION_TYPE = succeeded_task_contract_opinion
+					CONTACT = yes
+					CONTACT_HOOK = yes
+					EXTRA_REWARD = scope:extra_reward
+				}
+			}
+			scope:vcce_contract_rescued_prisoner = {
+				add_opinion = { target = scope:vcce_contract_rescue_head modifier = vcce_rescued_from_prison_opinion }
+			}
+			scope:vcce_contract_rescue_head = {
+				vcce_notify_rescue_result = { RESULT = vcce_rescue_succeeded }
+				vcce_clear_conspiracy_effect = yes
+			}
+		}
+		else = {
+			scope:vcce_contract_rescue_head = {
+				remove_character_flag = vcce_resolving_prison_break
+				vcce_notify_rescue_result = { RESULT = vcce_rescue_failed }
+			}
+		}
+	}
+	vcce_detach_commissioned_break_effect = yes
+}
+
+# Head scope. Sever the active link and stop an already-running attempt.
+vcce_withdraw_commissioned_break_effect = {
+	vcce_clear_camp_funding_effect = yes
+	if = { limit = { has_variable = vcce_break_commission_waiting } remove_variable = vcce_break_commission_waiting }
+	if = {
+		limit = { exists = var:vcce_commissioned_break }
+		var:vcce_commissioned_break = { save_temporary_scope_as = vcce_withdrawn_break_contract }
+	}
+	if = {
+		limit = { has_variable = vcce_commissioned_break }
+		remove_variable = vcce_commissioned_break
+		if = {
+			limit = { has_variable = vcce_conspiracy_active }
+			vcce_refresh_conspiracy_roster_display_effect = yes
+		}
+	}
+	scope:vcce_withdrawn_break_contract ?= {
+		if = { limit = { has_variable = vcce_break_offer_open } remove_variable = vcce_break_offer_open }
+		scheme ?= { end_scheme = yes }
+		debug_log = "VCCE: Prison Break commission withdrawn or expired"
+	}
+}

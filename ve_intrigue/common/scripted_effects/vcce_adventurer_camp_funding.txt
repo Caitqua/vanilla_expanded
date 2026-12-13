@@ -1,0 +1,168 @@
+﻿# Head scope. Keep the generation counter across cancellations, so an old letter
+# or delayed check cannot target a newer commission.
+vcce_begin_camp_funding_wait_effect = {
+	if = {
+		limit = { NOT = { has_variable = vcce_camp_funding_timer_started } }
+		set_variable = vcce_camp_funding_timer_started
+		if = {
+			limit = { NOT = { has_variable = vcce_camp_funding_epoch } }
+			set_variable = { name = vcce_camp_funding_epoch value = 0 }
+		}
+		change_variable = { name = vcce_camp_funding_epoch add = 1 }
+		save_scope_value_as = { name = vcce_camp_wait_epoch value = var:vcce_camp_funding_epoch }
+		trigger_event = { id = vcce_camp_funding.0001 days = 180 }
+	}
+}
+
+vcce_clear_camp_funding_effect = {
+	if = { limit = { has_variable = vcce_camp_funding_timer_started } remove_variable = vcce_camp_funding_timer_started }
+	if = { limit = { has_variable = vcce_camp_funding_due } remove_variable = vcce_camp_funding_due }
+	if = { limit = { has_variable = vcce_camp_funding_asked } remove_variable = vcce_camp_funding_asked }
+	if = { limit = { has_variable = vcce_camp_invitee } remove_variable = vcce_camp_invitee }
+	# Clean up transitional builds that let the player pledge without a camp.
+	if = { limit = { has_variable = vcce_camp_pledge_arranger } remove_variable = vcce_camp_pledge_arranger }
+	if = { limit = { has_variable = vcce_camp_pledge_from_head } remove_variable = vcce_camp_pledge_from_head }
+}
+
+vcce_check_camp_funding_letter_effect = {
+	if = {
+		limit = {
+			vcce_commissioned_break_waiting_is_valid = yes
+			has_variable = vcce_camp_funding_due
+			NOT = { has_variable = vcce_camp_funding_asked }
+			exists = capital_province
+		}
+		save_scope_as = vcce_camp_head
+		var:vcce_break_card_status_actor ?= { save_scope_as = vcce_camp_arranger }
+		if = {
+			limit = { NOT = { vcce_camp_funding_arranger_is_valid = yes } }
+			random_in_list = {
+				variable = vcce_active_co_conspirators
+				limit = {
+					is_alive = yes
+					is_adult = yes
+					is_imprisoned = no
+					NOT = { scope:vcce_camp_head.var:vcce_conspiracy_general ?= this }
+					NOT = { scope:vcce_camp_head.var:vcce_conspiracy_siege_member ?= this }
+				}
+				save_scope_as = vcce_camp_arranger
+			}
+		}
+		if = {
+			limit = { vcce_camp_funding_arranger_is_valid = yes }
+			ordered_domicile = {
+				limit = {
+					domicile_location ?= { this != scope:vcce_camp_head.capital_province }
+					owner ?= { vcce_camp_funding_target_is_valid = yes }
+				}
+				order_by = {
+					value = 0
+					if = {
+						limit = {
+							owner = {
+								OR = {
+									in_diplomatic_range = scope:vcce_camp_arranger
+									in_diplomatic_range = scope:vcce_camp_head
+								}
+							}
+						}
+						add = 100
+					}
+					if = {
+						limit = { domicile_location = { squared_distance = { target = scope:vcce_camp_head.capital_province value <= 160000 } } }
+						add = 30
+					}
+					if = {
+						limit = { domicile_location = { squared_distance = { target = scope:vcce_camp_head.capital_province value <= 640000 } } }
+						add = 20
+					}
+					if = {
+						limit = { domicile_location = { squared_distance = { target = scope:vcce_camp_head.capital_province value <= 1440000 } } }
+						add = 10
+					}
+					if = {
+						limit = { owner = { has_realm_law_flag = laamp_contracts_weight_up_criminal } }
+						add = 2
+					}
+				}
+				max = 1
+				check_range_bounds = no
+				owner = { save_scope_as = vcce_camp_candidate }
+			}
+		}
+		if = {
+			limit = { exists = scope:vcce_camp_candidate }
+			save_scope_value_as = { name = vcce_camp_wait_epoch value = var:vcce_camp_funding_epoch }
+			set_variable = vcce_camp_funding_asked
+			debug_log = "VCCE: Named camp found for the six-month funding letter"
+			trigger_event = vcce_camp_funding.0002
+		}
+	}
+}
+
+# Head scope. The actual letter uses the arranger as sender. No gold changes hands yet.
+vcce_send_camp_invitation_effect = {
+	set_variable = { name = vcce_camp_invitee value = scope:vcce_camp_candidate days = 365 }
+	scope:vcce_camp_candidate = { trigger_event = vcce_camp_funding.0003 }
+}
+
+# Adventurer scope. Declines and invalidated offers release only their own reservation.
+vcce_release_camp_invitation_effect = {
+	save_temporary_scope_as = vcce_declining_camp
+	scope:vcce_camp_head ?= {
+		if = {
+			limit = {
+				var:vcce_camp_funding_epoch ?= scope:vcce_camp_wait_epoch
+				var:vcce_camp_invitee ?= scope:vcce_declining_camp
+			}
+			remove_variable = vcce_camp_invitee
+		}
+	}
+}
+
+vcce_begin_invited_camp_travel_effect = {
+	save_scope_as = vcce_camp_traveller
+	scope:vcce_camp_head.capital_province = { save_scope_as = vcce_invited_camp_destination }
+	set_variable = { name = vcce_camp_trip_head value = scope:vcce_camp_head days = 365 }
+	set_variable = { name = vcce_camp_trip_epoch value = scope:vcce_camp_wait_epoch days = 365 }
+	start_travel_plan = {
+		destination = scope:vcce_invited_camp_destination
+		travel_with_domicile = yes
+		return_trip = no
+		players_use_planner = no
+		on_arrival_event = vcce_camp_funding.0004
+		on_arrival_destinations = last
+	}
+	if = {
+		limit = { exists = current_travel_plan }
+		if = {
+			limit = { scope:vcce_camp_head_is_funding ?= yes }
+			scope:vcce_camp_head = {
+				pay_short_term_gold = { target = scope:vcce_camp_arranger gold = vcce_invited_camp_travel_gold }
+			}
+		}
+		scope:vcce_camp_arranger = {
+			pay_short_term_gold = { target = scope:vcce_camp_traveller gold = vcce_invited_camp_travel_gold }
+		}
+		debug_log = "VCCE: Co-Conspirator paid invited camp travel expenses"
+	}
+	else = {
+		remove_variable = vcce_camp_trip_head
+		remove_variable = vcce_camp_trip_epoch
+		vcce_release_camp_invitation_effect = yes
+	}
+}
+
+# Called by the quarterly pulse and at the six-month deadline.
+vcce_retry_waiting_commission_effect = {
+	if = {
+		limit = { vcce_commissioned_break_waiting_is_valid = yes }
+		vcce_begin_camp_funding_wait_effect = yes
+		if = {
+			limit = { exists = location NOT = { exists = var:vcce_camp_invitee } }
+			var:vcce_break_card_status_actor ?= { save_scope_as = vcce_support_actor }
+			vcce_commission_prison_break_effect = yes
+			vcce_check_camp_funding_letter_effect = yes
+		}
+	}
+}

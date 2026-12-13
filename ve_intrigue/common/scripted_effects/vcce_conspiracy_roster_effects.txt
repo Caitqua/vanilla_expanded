@@ -5,10 +5,22 @@ vcce_refresh_conspiracy_roster_display_effect = {
 		limit = { has_variable_list = vcce_conspiracy_roster_display }
 		clear_variable_list = vcce_conspiracy_roster_display
 	}
+	# The accepted contract supplies the portrait; there is no empty Rescuer tile.
+	var:vcce_commissioned_break ?= {
+		if = {
+			limit = { vcce_commissioned_break_has_rescuer = yes }
+			task_contract_taker = {
+				scope:vcce_roster_owner = {
+					add_to_variable_list = { name = vcce_conspiracy_roster_display target = prev }
+				}
+			}
+		}
+	}
 	if = {
 		limit = {
 			has_variable = vcce_conspiracy_general
 			var:vcce_conspiracy_general = { is_alive = yes }
+			NOT = { vcce_is_commissioned_rescuer = { CHARACTER = var:vcce_conspiracy_general } }
 			NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = var:vcce_conspiracy_general } }
 		}
 		add_to_variable_list = { name = vcce_conspiracy_roster_display target = var:vcce_conspiracy_general }
@@ -17,7 +29,13 @@ vcce_refresh_conspiracy_roster_display_effect = {
 		limit = { has_variable_list = vcce_active_co_conspirators }
 		every_in_list = {
 			variable = vcce_active_co_conspirators
-			limit = { is_alive = yes }
+			limit = {
+				is_alive = yes
+				save_temporary_scope_as = vcce_display_member
+				scope:vcce_roster_owner = {
+					NOT = { vcce_is_commissioned_rescuer = { CHARACTER = scope:vcce_display_member } }
+				}
+			}
 			scope:vcce_roster_owner = { add_to_variable_list = { name = vcce_conspiracy_roster_display target = prev } }
 		}
 	}

@@ -1,0 +1,83 @@
+﻿vcce_commission_prison_break = {
+	scope = character
+	saved_scopes = { vcce_support_actor }
+
+	is_shown = {
+		has_playable_adventurer_dlc_trigger = yes
+		has_variable = vcce_conspiracy_active
+		var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+		exists = scope:vcce_support_actor
+		is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_support_actor }
+		NOT = { var:vcce_conspiracy_general ?= scope:vcce_support_actor }
+		NOT = { var:vcce_conspiracy_siege_member ?= scope:vcce_support_actor }
+	}
+
+	is_valid = {
+		has_playable_adventurer_dlc_trigger = yes
+		has_variable = vcce_conspiracy_active
+		var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+		is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_support_actor }
+		NOT = { var:vcce_conspiracy_general ?= scope:vcce_support_actor }
+		NOT = { var:vcce_conspiracy_siege_member ?= scope:vcce_support_actor }
+		OR = {
+			vcce_commission_button_is_on = yes
+			AND = {
+				NOT = { vcce_commissioned_break_waiting_is_valid = yes }
+				NOT = { var:vcce_commissioned_break ?= { vcce_commissioned_break_is_live = yes } }
+				var:vcce_conspiracy_prisoner ?= { is_alive = yes is_imprisoned = yes exists = imprisoner }
+				exists = location
+				scope:vcce_support_actor ?= { is_available_adult = yes }
+			}
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { vcce_commission_button_is_on = yes }
+			vcce_withdraw_commissioned_break_effect = yes
+			if = { limit = { has_variable = vcce_break_card_status } remove_variable = vcce_break_card_status }
+			if = { limit = { has_variable = vcce_break_card_status_actor } remove_variable = vcce_break_card_status_actor }
+		}
+		else = {
+			# A stale reference must not block a new commission.
+			if = {
+				limit = { has_variable = vcce_commissioned_break }
+				vcce_withdraw_commissioned_break_effect = yes
+			}
+			set_variable = { name = vcce_break_card_status_actor value = scope:vcce_support_actor }
+			vcce_commission_prison_break_effect = yes
+		}
+	}
+}
+
+vcce_commission_prison_break_is_on = {
+	scope = character
+	saved_scopes = { vcce_support_actor }
+	is_shown = { vcce_commission_button_is_on = yes }
+}
+
+vcce_commission_prison_break_has_card_status = {
+	scope = character
+	saved_scopes = { vcce_support_actor }
+	is_shown = {
+		has_variable = vcce_conspiracy_active
+		var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+		exists = scope:vcce_support_actor
+		OR = {
+			var:vcce_break_card_status_actor ?= scope:vcce_support_actor
+			vcce_commission_button_is_on = yes
+		}
+		has_variable = vcce_break_card_status
+		NOT = { var:vcce_break_card_status ?= flag:vcce_break_card_withdrawn }
+		is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_support_actor }
+	}
+}
+
+vcce_conspiracy_card_is_rescuer = {
+	scope = character
+	saved_scopes = { vcce_rescuer_candidate }
+	is_shown = {
+		exists = scope:vcce_rescuer_candidate
+		vcce_is_commissioned_rescuer = { CHARACTER = scope:vcce_rescuer_candidate }
+	}
+}

@@ -1,0 +1,112 @@
+﻿# Adventurer scope. Follow the ordinary contract restrictions that concern the taker,
+# but permit a player conspiracy head as employer.
+vcce_commissioned_break_taker = {
+	is_alive = yes
+	is_adult = yes
+	government_has_flag = government_is_landless_adventurer
+	NOT = { house ?= { has_house_modifier = legacy_adventurer_house_modifier } }
+}
+
+vcce_commissioned_break_taker_available = {
+	vcce_commissioned_break_taker = yes
+	valid_laamp_basic_accept_only_trigger = yes
+	trigger_if = {
+		limit = { is_at_war = no }
+		is_commanding_army = no
+	}
+}
+
+# Contract scope; use the saved prisoner and captor, not a fresh character selection.
+vcce_commissioned_break_objective_valid = {
+	save_temporary_scope_as = vcce_commissioned_break_check
+	var:task_contract_object ?= {
+		is_alive = yes
+		is_imprisoned = yes
+		is_imprisoned_by = scope:vcce_commissioned_break_check.var:task_contract_target
+	}
+	task_contract_employer ?= {
+		is_alive = yes
+		has_variable = vcce_conspiracy_active
+		var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+		var:vcce_conspiracy_prisoner ?= scope:vcce_commissioned_break_check.var:task_contract_object
+		var:vcce_commissioned_break ?= scope:vcce_commissioned_break_check
+	}
+}
+
+# Contract scope: an actual live offer or accepted job, not a UI toggle variable.
+vcce_commissioned_break_is_live = {
+	vcce_commissioned_break_objective_valid = yes
+	OR = {
+		task_contract_taker ?= { vcce_commissioned_break_taker_available = yes }
+		AND = {
+			NOT = { exists = task_contract_taker }
+			has_variable = vcce_break_offer_open
+			var:vcce_break_hired_adventurer ?= { vcce_commissioned_break_taker = yes }
+		}
+	}
+}
+
+# Head scope. If the original organizer is no longer in a generic slot, another
+# regular co-conspirator can withdraw the existing job.
+vcce_commission_button_is_on = {
+	OR = {
+		AND = {
+			vcce_commissioned_break_waiting_is_valid = yes
+			OR = {
+				var:vcce_break_card_status_actor ?= scope:vcce_support_actor
+				NOT = { exists = var:vcce_break_card_status_actor }
+				NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = var:vcce_break_card_status_actor } }
+				var:vcce_conspiracy_general ?= var:vcce_break_card_status_actor
+				var:vcce_conspiracy_siege_member ?= var:vcce_break_card_status_actor
+			}
+		}
+		vcce_commission_posted_button_is_on = yes
+	}
+}
+
+vcce_commission_posted_button_is_on = {
+	var:vcce_commissioned_break ?= {
+		vcce_commissioned_break_is_live = yes
+		OR = {
+			var:vcce_break_arranger ?= scope:vcce_support_actor
+			NOT = { exists = var:vcce_break_arranger }
+			AND = {
+				save_temporary_scope_as = vcce_commission_roster_check
+				task_contract_employer ?= {
+					OR = {
+						NOT = { is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_commission_roster_check.var:vcce_break_arranger } }
+						var:vcce_conspiracy_general ?= scope:vcce_commission_roster_check.var:vcce_break_arranger
+						var:vcce_conspiracy_siege_member ?= scope:vcce_commission_roster_check.var:vcce_break_arranger
+					}
+				}
+			}
+		}
+	}
+}
+
+# The head can leave a request open before a nearby adventurer can receive it.
+vcce_commissioned_break_waiting_is_valid = {
+	has_variable = vcce_break_commission_waiting
+	has_variable = vcce_conspiracy_active
+	var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
+	var:vcce_conspiracy_prisoner ?= {
+		is_alive = yes
+		is_imprisoned = yes
+		exists = imprisoner
+	}
+}
+
+# Contract scope: an accepted, current job with a living adventurer, not merely an offer.
+vcce_commissioned_break_has_rescuer = {
+	has_variable = vcce_commission_acceptance_sent
+	vcce_commissioned_break_objective_valid = yes
+	task_contract_taker ?= { is_alive = yes }
+}
+
+# Head scope: compare the actual taker rather than the prospective hire.
+vcce_is_commissioned_rescuer = {
+	var:vcce_commissioned_break ?= {
+		task_contract_taker ?= $CHARACTER$
+		vcce_commissioned_break_has_rescuer = yes
+	}
+}

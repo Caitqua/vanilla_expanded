@@ -10802,17 +10802,17 @@ types VCCEConspiracyCards
 							using = GenericObjectCardHeaderBackground
 							block "card_header_tint" {
 								modify_texture = {
-									visible = "[Not(Or(And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char))), And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char)))))]"
+									visible = "[Not(Or(GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End), Or(And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char))), And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char))))))]"
 									using = Color_White
 									blend_mode = normal
 								}
 								modify_texture = {
-									visible = "[And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char)))]"
+									visible = "[And(Not(GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End)), And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char))))]"
 									using = Color_Red
 									blend_mode = normal
 								}
 								modify_texture = {
-									visible = "[And(Not(And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char)))), And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char))))]"
+									visible = "[Or(GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End), And(Not(And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char)))), And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char)))))]"
 									using = Color_Courtier_Purple
 									blend_mode = normal
 								}
@@ -10826,19 +10826,25 @@ types VCCEConspiracyCards
 
 							block "card_header_icon" {
 								icon = {
-									visible = "[And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char)))]"
+									visible = "[And(Not(GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End)), And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char))))]"
 									size = { 32 32 }
 									texture = "gfx/interface/icons/court_position_types/champion_court_position.dds"
 									alwaystransparent = yes
 								}
 								icon = {
-									visible = "[And(Not(And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char)))), And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char))))]"
+									visible = "[And(Not(GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End)), And(Not(And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char)))), And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char)))))]"
 									size = { 32 32 }
 									texture = "gfx/interface/icons/court_position_types/fixer_court_position.dds"
 									alwaystransparent = yes
 								}
 								icon = {
-									visible = "[Not(Or(And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char))), And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char)))))]"
+									visible = "[GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End)]"
+									size = { 32 32 }
+									texture = "gfx/interface/icons/court_position_types/bodyguard_court_position.dds"
+									alwaystransparent = yes
+								}
+								icon = {
+									visible = "[Not(Or(GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End), Or(And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char))), And(Character.IsValid, And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char))))))]"
 									size = { 32 32 }
 									texture = "gfx/interface/icons/court_position_types/court_tutor_court_position.dds"
 									alwaystransparent = yes
@@ -10854,7 +10860,7 @@ types VCCEConspiracyCards
 								visible = "[Character.IsValid]"
 								layoutpolicy_horizontal = expanding
 								max_width = 126
-								text = "[SelectLocalization(And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char)), 'vcce_conspiracy_general', Select_CString(And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char)), 'vcce_conspiracy_man_on_the_inside', 'vcce_co_conspirator_role_title'))]"
+								text = "[SelectLocalization(GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End), 'vcce_conspiracy_rescuer', Select_CString(And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_general').Char)), 'vcce_conspiracy_general', Select_CString(And(GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char.IsValid, ObjectsEqual(Character.Self, GetPlayer.MakeScope.GetVariable('vcce_conspiracy_siege_member').Char)), 'vcce_conspiracy_man_on_the_inside', 'vcce_co_conspirator_role_title')))]"
 								default_format = "#high"
 								align = nobaseline
 								alwaystransparent = yes
@@ -10933,6 +10939,42 @@ types VCCEConspiracyCards
 
 					expand = {}
 
+					text_single = {
+						name = "vcce_commission_prison_break_card_status"
+						visible = "[GetScriptedGui('vcce_commission_prison_break_has_card_status').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)]"
+						layoutpolicy_horizontal = expanding
+						minimumsize = { 0 17 }
+						max_width = 156
+						align = left
+						using = Font_Size_Small
+						text = "[Localize(GetPlayer.MakeScope.Var('vcce_break_card_status').GetFlagKey)]"
+					}
+
+					hbox = {
+						name = "vcce_rescuer_success_chance"
+						layoutpolicy_horizontal = expanding
+						margin = { 5 3 }
+						visible = "[And(GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End), GetPlayer.MakeScope.Var('vcce_commissioned_break').TaskContract.GetScheme.IsValid)]"
+						datacontext = "[GetPlayer.MakeScope.Var('vcce_commissioned_break').TaskContract.GetScheme]"
+
+						progressbar_standard = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 12 }
+							min = 0
+							max = 100
+							value = "[FixedPointToFloat(Scheme.GetSuccessChance)]"
+							tooltip = "SCHEME_WINDOW_SUCCESS_BASIC_TOOLTIP"
+							using = tooltip_ws
+
+							text_single = {
+								parentanchor = center
+								text = "SCHEME_WIDGET_SUCCESS_CHANCE_SHORT"
+								align = nobaseline
+								alwaystransparent = yes
+							}
+						}
+					}
+
 					hbox = {
 						name = "vcce_recruit_preview_task_strip"
 						layoutpolicy_horizontal = expanding
@@ -10953,7 +10995,7 @@ types VCCEConspiracyCards
 
 						button_round = {
 							name = "vcce_recruit_preview_task_button"
-						visible = "[Not(Or(Or(GetScriptedGui('vcce_call_in_favors').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End), GetScriptedGui('vcce_recruit_helpers').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)), GetScriptedGui('vcce_launch_prison_break').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)))]"
+						visible = "[And(Not(GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End)), Not(Or(Or(GetScriptedGui('vcce_call_in_favors').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End), GetScriptedGui('vcce_recruit_helpers').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)), GetScriptedGui('vcce_launch_prison_break').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End))))]"
 							size = { 40 40 }
 							upframe = 1
 							downframe = 1
@@ -11058,13 +11100,13 @@ types VCCEConspiracyCards
 
 
 						widget = {
-							name = "vcce_leverage_hooks_task"
+							name = "vcce_commission_prison_break_task"
 							size = { 34 34 }
 							allow_outside = yes
-							visible = "[GetScriptedGui('vcce_recruit_helpers').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)]"
+							visible = "[GetScriptedGui('vcce_commission_prison_break').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)]"
 
 							icon = {
-								visible = "[And(GetScriptedGui('vcce_leverage_hooks').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End), GetScriptedGui('vcce_leverage_hooks').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End))]"
+								visible = "[GetScriptedGui('vcce_commission_prison_break_is_on').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)]"
 								size = { 42 42 }
 								parentanchor = center
 								texture = "gfx/particles/halo.dds"
@@ -11075,26 +11117,23 @@ types VCCEConspiracyCards
 							button_round = {
 								size = { 34 34 }
 								parentanchor = center
+								widgetanchor = center
 								upframe = 1
 								downframe = 1
 								uphoverframe = 2
 								disableframe = 6
 								gfxtype = togglepushbuttongfx
 								effectname = "NoHighlight"
-								enabled = "[GetScriptedGui('vcce_leverage_hooks').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)]"
-								onclick = "[GetScriptedGui('vcce_leverage_hooks').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)]"
-								tooltip = "vcce_leverage_hooks"
+								enabled = "[GetScriptedGui('vcce_commission_prison_break').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)]"
+								onclick = "[GetScriptedGui('vcce_commission_prison_break').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End)]"
+								tooltip = "vcce_commissioned_break_toggle_tooltip"
 								using = tooltip_sw
 
-								button_normal = {
-									alwaystransparent = yes
+								icon = {
 									size = { 84% 84% }
 									parentanchor = center
-									texture = "gfx/interface/icons/character_interactions/hook_icon.dds"
-									grayscale = "[Not(GetScriptedGui('vcce_leverage_hooks').IsValid(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_support_actor', Character.MakeScope).End))]"
-									effectname = "NoHighlight"
-									gfxtype = togglepushbuttongfx
-									shaderfile = "gfx/FX/pdxgui_pushbutton.shader"
+									alwaystransparent = yes
+									texture = "gfx/interface/icons/court_position_task_types/mercenary_logistician_secure_contracts.dds"
 								}
 							}
 						}
@@ -11126,7 +11165,7 @@ types VCCEConspiracyCards
 					widgetanchor = top|left
 					position = { 8 74 }
 					allow_outside = yes
-					visible = "[And(Character.IsValid, GetVariableSystem.Exists(Concatenate('vcce_fire_hover_', UIntToString(Character.GetID))))]"
+					visible = "[And(Not(GetScriptedGui('vcce_conspiracy_card_is_rescuer').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('vcce_rescuer_candidate', Character.MakeScope).End)), And(Character.IsValid, GetVariableSystem.Exists(Concatenate('vcce_fire_hover_', UIntToString(Character.GetID)))))]"
 					visible_at_creation = no
 
 					state = {

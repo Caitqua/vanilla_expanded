@@ -1,0 +1,30 @@
+﻿# Head scope; follow the selected conspiracy, not whichever job is open later.
+vcce_camp_funding_same_open_commission = {
+	vcce_commissioned_break_waiting_is_valid = yes
+	var:vcce_camp_funding_epoch ?= scope:vcce_camp_wait_epoch
+	exists = capital_province
+}
+
+# Head scope.
+vcce_camp_funding_arranger_is_valid = {
+	is_target_in_variable_list = { name = vcce_active_co_conspirators target = scope:vcce_camp_arranger }
+	NOT = { var:vcce_conspiracy_general ?= scope:vcce_camp_arranger }
+	NOT = { var:vcce_conspiracy_siege_member ?= scope:vcce_camp_arranger }
+	scope:vcce_camp_arranger ?= { is_alive = yes is_adult = yes is_imprisoned = no }
+}
+
+# Adventurer scope. Eligibility is about being able to move camp, not whether
+# this employer could have hired the character through the ordinary job pool.
+vcce_camp_funding_target_is_valid = {
+	vcce_commissioned_break_taker_available = yes
+	is_incapable = no
+	is_travelling = no
+	is_commanding_army = no
+	domicile ?= { exists = domicile_location }
+	this != scope:vcce_camp_arranger
+	this != scope:vcce_camp_head
+	this != scope:vcce_camp_head.var:vcce_conspiracy_prisoner
+	this != scope:vcce_camp_head.var:vcce_conspiracy_prisoner.imprisoner
+	NOT = { is_at_war_with = scope:vcce_camp_head }
+	NOT = { has_relation_rival = scope:vcce_camp_head }
+}

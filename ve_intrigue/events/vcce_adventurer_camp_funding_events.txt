@@ -1,0 +1,99 @@
+﻿namespace = vcce_camp_funding
+
+# Head scope; scheduled on creation of the waiting request.
+vcce_camp_funding.0001 = {
+	hidden = yes
+	trigger = { vcce_camp_funding_same_open_commission = yes }
+	immediate = {
+		set_variable = vcce_camp_funding_due
+		# Recheck the normal local route before asking the head to pay.
+		vcce_retry_waiting_commission_effect = yes
+	}
+}
+
+# Letter from the Co-Conspirator to the Conspiracy Head.
+vcce_camp_funding.0002 = {
+	type = letter_event
+	sender = scope:vcce_camp_arranger
+	opening = vcce_camp_funding.0002.opening
+	desc = vcce_camp_funding.0002.desc
+
+	trigger = {
+		vcce_camp_funding_same_open_commission = yes
+		vcce_camp_funding_arranger_is_valid = yes
+		scope:vcce_camp_candidate ?= { vcce_camp_funding_target_is_valid = yes }
+	}
+
+	option = {
+		name = vcce_camp_funding.0002.fund
+		trigger = { gold >= vcce_invited_camp_travel_gold }
+		save_scope_value_as = { name = vcce_camp_head_is_funding value = yes }
+		vcce_send_camp_invitation_effect = yes
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = vcce_camp_funding.0002.self_fund
+		trigger = { scope:vcce_camp_arranger = { gold >= vcce_invited_camp_travel_gold } }
+		save_scope_value_as = { name = vcce_camp_head_is_funding value = no }
+		vcce_send_camp_invitation_effect = yes
+		ai_chance = { base = 0 }
+	}
+	option = {
+		name = vcce_camp_funding.0002.decline
+		ai_chance = { base = 100 }
+	}
+}
+
+# A separate invitation from the arranger to the named adventurer.
+vcce_camp_funding.0003 = {
+	type = letter_event
+	sender = scope:vcce_camp_arranger
+	opening = vcce_camp_funding.0003.opening
+	desc = vcce_camp_funding.0003.desc
+
+	option = {
+		name = vcce_camp_funding.0003.accept
+		trigger = {
+			vcce_camp_funding_target_is_valid = yes
+			scope:vcce_camp_head ?= {
+				vcce_camp_funding_same_open_commission = yes
+				vcce_camp_funding_arranger_is_valid = yes
+				var:vcce_camp_invitee ?= root
+			}
+			trigger_if = {
+				limit = { scope:vcce_camp_head_is_funding ?= yes }
+				scope:vcce_camp_head ?= { gold >= vcce_invited_camp_travel_gold }
+			}
+			trigger_else = { scope:vcce_camp_arranger ?= { gold >= vcce_invited_camp_travel_gold } }
+		}
+		vcce_begin_invited_camp_travel_effect = yes
+		ai_chance = { base = 100 }
+	}
+	option = {
+		name = vcce_camp_funding.0003.decline
+		vcce_release_camp_invitation_effect = yes
+		ai_chance = { base = 20 }
+	}
+}
+
+# Only the specified camp's arrival can consume its reservation.
+vcce_camp_funding.0004 = {
+	hidden = yes
+	immediate = {
+		save_temporary_scope_as = vcce_commission_preferred_camp
+		var:vcce_camp_trip_head ?= {
+			if = {
+				limit = {
+					vcce_commissioned_break_waiting_is_valid = yes
+					var:vcce_camp_invitee ?= root
+					var:vcce_camp_funding_epoch ?= root.var:vcce_camp_trip_epoch
+				}
+				remove_variable = vcce_camp_invitee
+				var:vcce_break_card_status_actor ?= { save_scope_as = vcce_support_actor }
+				vcce_commission_prison_break_effect = yes
+			}
+		}
+		if = { limit = { has_variable = vcce_camp_trip_head } remove_variable = vcce_camp_trip_head }
+		if = { limit = { has_variable = vcce_camp_trip_epoch } remove_variable = vcce_camp_trip_epoch }
+	}
+}

@@ -193,6 +193,11 @@ vcce_resolve_prison_break_effect = {
 }
 
 vcce_clear_conspiracy_effect = {
+	vcce_clear_camp_funding_effect = yes
+	if = { limit = { has_variable = vcce_commissioned_break } remove_variable = vcce_commissioned_break }
+	if = { limit = { has_variable = vcce_break_commission_waiting } remove_variable = vcce_break_commission_waiting }
+	if = { limit = { has_variable = vcce_break_card_status_actor } remove_variable = vcce_break_card_status_actor }
+	if = { limit = { has_variable = vcce_break_card_status } remove_variable = vcce_break_card_status }
 	if = { limit = { has_variable = vcce_rescue_captor } remove_variable = vcce_rescue_captor }
 	if = { limit = { has_variable = vcce_ai_rescue } remove_variable = vcce_ai_rescue }
 	vcce_abort_prison_break_effect = yes

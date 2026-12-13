@@ -23,7 +23,7 @@ vcce_free_prisoner_subject_unavailable = {
 
 # Safety net for active goals carried over from an older save.
 quarterly_playable_pulse = {
-	on_actions = { vcce_free_prisoner_maintenance }
+	on_actions = { vcce_free_prisoner_maintenance vcce_retry_open_prison_break_commission }
 }
 
 vcce_free_prisoner_maintenance = {
@@ -32,4 +32,24 @@ vcce_free_prisoner_maintenance = {
 		var:vcce_conspiracy_goal_type ?= flag:vcce_goal_free_prisoner
 	}
 	effect = { vcce_refresh_free_prisoner_subject_effect = yes }
+}
+
+# Retry only for heads with an open request, rather than scanning every camp every tick.
+vcce_retry_open_prison_break_commission = {
+	trigger = { has_variable = vcce_break_commission_waiting }
+	effect = {
+		if = {
+			limit = { vcce_commissioned_break_waiting_is_valid = yes }
+			vcce_retry_waiting_commission_effect = yes
+		}
+		else_if = {
+			limit = {
+				has_variable = vcce_break_commission_waiting
+				NOT = { has_variable = vcce_conspiracy_active }
+			}
+			remove_variable = vcce_break_commission_waiting
+			if = { limit = { has_variable = vcce_break_card_status } remove_variable = vcce_break_card_status }
+			vcce_clear_camp_funding_effect = yes
+		}
+	}
 }
