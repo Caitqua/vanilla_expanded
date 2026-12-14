@@ -1,8 +1,0 @@
-Hey, I came up with an idea for how I want to mess around with the intrigue system, and improve the AI! I'm currently in the process of prototyping what I'm calling "Conspiracies," which are a way of combining schemes and other alliances to make the NPCs interact with each other more, and make them more dangerous and dynamic.
-
-Basically, each Conspiracy is comprised of:
-- a Goal, which can vary from freeing a prisoner, to establishing a blood feud between noble houses, to installing yourself in a kingdom's line of succession.
-- a Methodology, which is a modifier to a Conspiracy, in order to make it 
-- a Target, which can be anything from an imprisoned person, to a noble house, to a title. 
-- a Conspiracy Head, which is the person who is masterminding this plot.
-- Co-Conspirators. So, this is gonna sound a little bit like Agents and Schemes at first, but I promise it goes a bit deeper than that. There are going to be different varieties of Co-Conspirator, as the goal of this system is to expand on the existing intrigue mechanics in a way that doesn't bloat things too much. 
