@@ -3,6 +3,6 @@ version = "0.0.1"
 tags = {
 	"Gameplay"
 }
-name = "Vanilla Murders and Intrigue Expanded"
+name = "Vanilla Criminals & Conspiracies Expanded"
 supported_version = "1.21.*"
-path = "mod/ve_feudalism"
+path = "mod/ve_intrigue"
